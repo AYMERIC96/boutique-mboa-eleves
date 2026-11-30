@@ -128,6 +128,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
@@ -227,7 +228,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
