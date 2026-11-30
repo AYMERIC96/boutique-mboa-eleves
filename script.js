@@ -228,7 +228,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(Number(bouton.dataset.id));
+  ajouterAuPanier(Number(bouton.dataset.id)); //modifier le type
   animerCompteur();
   confirmerAjout(bouton);
 });
