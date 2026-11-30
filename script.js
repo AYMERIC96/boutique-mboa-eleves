@@ -251,3 +251,25 @@ boutonVider.addEventListener("click", viderPanier);
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
+
+// MODE SOMBRE
+const btnMode = document.getElementById("btn-mode");
+
+// 1. Au chargement, on remet le mode choisi avant
+if (localStorage.getItem("mode") === "sombre") {
+  document.body.classList.add("dark-mode");
+  btnMode.textContent = "☀️ Mode clair";
+}
+
+// 2. Au clic, on change de mode
+btnMode.addEventListener("click", function() {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    localStorage.setItem("mode", "sombre");
+    btnMode.textContent = "☀️ Mode clair";
+  } else {
+    localStorage.setItem("mode", "clair");
+    btnMode.textContent = "🌙 Mode sombre";
+  }
+});
