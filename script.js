@@ -22,7 +22,7 @@ const produits = [
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
-  beaute: "Beauté"
+  beauté: "Beauté"
 };
 
 // ---------- 2. L'état de la boutique ----------
@@ -49,8 +49,9 @@ function formaterPrix(montant) {
 
 // Retrouve un produit à partir de son numéro
 function trouverProduit(id) {
+  const idNormalise = Number(id)
   return produits.find(function (produit) {
-    return produit.id === id;
+    return produit.id === idNormalise;
   });
 }
 
@@ -103,8 +104,13 @@ function afficherProduits() {
 
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
-  const ligne = panier.find(function (l) {
-    return l.id === id;
+  const idNormalise = Number(id); //évite les doublons 
+  {
+  if (Number.isNaN(idNormalise)) return;
+  };
+
+  const ligne = panier.find(function(l) {
+    return Number(l.id) === idNormalise;
   });
 
   if (ligne) {
@@ -118,8 +124,9 @@ function ajouterAuPanier(id) {
 
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
+  const idNormalise = Number(id)
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== idNormalise;
   });
 
   afficherPanier();
