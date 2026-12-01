@@ -114,9 +114,9 @@ function ajouterAuPanier(id) {
   });
 
   if (ligne) {
-    ligne.quantite = ligne.quantite + 1;
+    ligne.quantite += 1;
   } else {
-    panier.push({ id: id, quantite: 1 });
+    panier.push({ id: idNormalise, quantite: 1 });
   }
 
   afficherPanier();
