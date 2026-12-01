@@ -125,8 +125,11 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   const idNormalise = Number(id)
+
+  if (Number.isNaN(idNormalise)) return;
+
   panier = panier.filter(function (l) {
-    return l.id !== idNormalise;
+    return Number(l.id) !== idNormalise;
   });
 
   afficherPanier();
