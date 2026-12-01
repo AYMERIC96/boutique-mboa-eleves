@@ -147,7 +147,8 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    if (produit)
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
