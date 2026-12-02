@@ -32,6 +32,8 @@ let categorieActive = "toutes"; // le filtre choisi
 let triActif = "aucun";        // le tri choisi : "aucun", "croissant" ou "decroissant"
 let texteRecherche = "";       // le texte tapé dans la barre de recherche
 
+const CLE_SAUVEGARDE = "panier-mboa"; // nom sous lequel le panier est rangé dans le navigateur
+
 // ---------- 3. Les éléments de la page ----------
 
 const grilleProduits = document.getElementById("grille-produits");
@@ -181,6 +183,30 @@ function compterArticles() {
   return nombre;
 }
 
+// Enregistre le panier dans le navigateur (il survit au rechargement de la page)
+function sauvegarderPanier() {
+  localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(panier));
+}
+
+// Récupère le panier enregistré lors d'une visite précédente
+function chargerPanier() {
+  const texte = localStorage.getItem(CLE_SAUVEGARDE);
+  if (!texte) {
+    return [];
+  }
+
+  try {
+    const lignes = JSON.parse(texte);
+    // Ne garde que les lignes valides : un produit qui existe et une quantité positive
+    return lignes.filter(function (ligne) {
+      return trouverProduit(ligne.id) && ligne.quantite > 0;
+    });
+  } catch (erreur) {
+    // Sauvegarde abîmée : on repart d'un panier vide plutôt que de bloquer la page
+    return [];
+  }
+}
+
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
   let html = "";
@@ -206,6 +232,9 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+
+  // Chaque fois que le panier change d'affichage, on l'enregistre
+  sauvegarderPanier();
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
@@ -286,6 +315,7 @@ boutonVider.addEventListener("click", viderPanier);
 
 // ---------- 6. Démarrage ----------
 
+panier = chargerPanier(); // reprend le panier de la visite précédente
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
