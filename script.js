@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let recherche = "";
+let tri = "defaut";
 let categorieActive = "toutes"; // le filtre choisi
 
 // ---------- 3. Les éléments de la page ----------
@@ -82,6 +83,7 @@ function afficherProduits() {
   }
 
   liste = liste.filter(p => p.nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(recherche));
+  if (tri !== "defaut") liste = [...liste].sort((a,b) => tri === "croissant" ? a.prix-b.prix : b.prix-a.prix);
   let html = liste.length ? "" : "<p>Aucun produit trouvé.</p>";
   liste.forEach(function (produit) {
     html += `
@@ -258,6 +260,13 @@ champRecherche.addEventListener("input", () => {
   recherche = champRecherche.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   afficherProduits();
 });
+
+const choixTri = document.createElement("select");
+choixTri.setAttribute("aria-label", "Trier les produits par prix");
+choixTri.innerHTML = '<option value="defaut">Tri par défaut</option><option value="croissant">Prix croissant</option><option value="decroissant">Prix décroissant</option>';
+choixTri.style.cssText = "width:100%;padding:12px;margin-bottom:12px;border:1px solid #526057;border-radius:8px";
+zoneFiltres.before(choixTri);
+choixTri.addEventListener("change", () => { tri = choixTri.value; afficherProduits(); });
 
 // ---------- 6. Démarrage ----------
 
