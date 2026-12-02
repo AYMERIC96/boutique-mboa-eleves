@@ -27,7 +27,14 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+const clePanier = "boutique-mboa-panier-v1";
+function chargerPanier() {
+  try {
+    const donnees = JSON.parse(localStorage.getItem(clePanier) || "[]");
+    return Array.isArray(donnees) ? donnees.filter(l => l && produits.some(p => p.id === l.id) && Number.isSafeInteger(l.quantite) && l.quantite > 0) : [];
+  } catch (erreur) { return []; }
+}
+let panier = chargerPanier();               // chaque ligne : { id: 1, quantite: 2 }
 let recherche = "";
 let tri = "defaut";
 let categorieActive = "toutes"; // le filtre choisi
@@ -160,6 +167,7 @@ function compterArticles() {
 
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
+  try { localStorage.setItem(clePanier, JSON.stringify(panier)); } catch (erreur) { /* Le panier reste utilisable sans stockage. */ }
   let html = "";
 
   panier.forEach(function (ligne) {
