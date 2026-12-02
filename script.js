@@ -30,6 +30,7 @@ const nomsCategories = {
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let ordreTri = "defaut";        // l'ordre d'affichage des produits
+let recherche = "";             // le texte saisi dans la barre de recherche
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -42,6 +43,8 @@ const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTri = document.getElementById("tri-produits");
 const resultatsProduits = document.getElementById("resultats-produits");
+const champRecherche = document.getElementById("recherche-produits");
+const grilleVide = document.getElementById("grille-vide");
 
 // ---------- 4. Les fonctions ----------
 
@@ -73,10 +76,23 @@ function afficherCompteursFiltres() {
   });
 }
 
+// Ignore les majuscules et les accents pour comparer deux textes
+function normaliserTexte(texte) {
+  return texte
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 // Renvoie les produits à afficher, filtrés puis triés
 function obtenirProduitsAffiches() {
+  const rechercheNormalisee = normaliserTexte(recherche);
+
   const liste = produits.filter(function (produit) {
-    return categorieActive === "toutes" || produit.categorie === categorieActive;
+    const correspondCategorie = categorieActive === "toutes" || produit.categorie === categorieActive;
+    const texteProduit = normaliserTexte(produit.nom + " " + nomsCategories[produit.categorie]);
+
+    return correspondCategorie && texteProduit.includes(rechercheNormalisee);
   });
 
   if (ordreTri === "prix-croissant") {
@@ -115,6 +131,7 @@ function afficherProduits() {
   });
 
   grilleProduits.innerHTML = html;
+  grilleVide.hidden = liste.length > 0;
   resultatsProduits.textContent = liste.length + (liste.length > 1 ? " produits" : " produit");
 }
 
@@ -241,6 +258,12 @@ zoneFiltres.addEventListener("click", function (evenement) {
 // Changement de l'ordre de tri
 selectTri.addEventListener("change", function () {
   ordreTri = selectTri.value;
+  afficherProduits();
+});
+
+// Saisie dans la barre de recherche
+champRecherche.addEventListener("input", function () {
+  recherche = champRecherche.value;
   afficherProduits();
 });
 

@@ -287,6 +287,44 @@ body {
   color: var(--encre-douce);
 }
 
+.recherche {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
+  padding: 0 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+}
+
+.recherche:focus-within {
+  border-color: var(--vert);
+  box-shadow: 0 0 0 3px var(--vert-pale);
+}
+
+.recherche__icone {
+  flex: none;
+  color: var(--encre-douce);
+}
+
+.recherche__champ {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.recherche__champ::placeholder {
+  color: var(--encre-douce);
+}
+
 .tri {
   display: inline-flex;
   align-items: center;
@@ -317,6 +355,16 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 16px;
+}
+
+.grille__vide {
+  margin: 8px 0 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  color: var(--encre-douce);
+  text-align: center;
 }
 
 .carte {
