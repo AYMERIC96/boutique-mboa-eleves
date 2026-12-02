@@ -39,6 +39,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const champRecherche = document.getElementById("recherche-produits");
 
 // ---------- 4. Les fonctions ----------
 
@@ -78,6 +79,20 @@ function afficherProduits() {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
     });
+  }
+
+  const termeRecherche = champRecherche.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (termeRecherche) {
+    liste = liste.filter(function (produit) {
+      const nom = produit.nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const categorie = nomsCategories[produit.categorie].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      return nom.includes(termeRecherche) || categorie.includes(termeRecherche);
+    });
+  }
+
+  if (liste.length === 0) {
+    grilleProduits.innerHTML = '<p class="grille__vide">Aucun produit ne correspond à votre recherche.</p>';
+    return;
   }
 
   let html = "";
@@ -220,6 +235,8 @@ zoneFiltres.addEventListener("click", function (evenement) {
 
   afficherProduits();
 });
+
+champRecherche.addEventListener("input", afficherProduits);
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {

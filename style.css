@@ -270,12 +270,34 @@ body {
   color: #ffffff;
 }
 
+.recherche {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 11px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.recherche:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
 /* ---------- Grille de produits ---------- */
 
 .grille {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 16px;
+}
+
+.grille__vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--encre-douce);
 }
 
 .carte {
