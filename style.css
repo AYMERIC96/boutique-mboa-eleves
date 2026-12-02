@@ -259,6 +259,24 @@ body {
   text-align: center;
 }
 
+.tri-prix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tri-prix select {
+  padding: 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
 .filtre--actif {
   background: var(--vert);
   border-color: var(--vert);
@@ -401,6 +419,7 @@ body {
 
 .bouton:focus-visible,
 .filtre:focus-visible,
+.tri-prix select:focus-visible,
 .lien:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {
