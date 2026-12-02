@@ -1,88 +1,101 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boutique Mboa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boutique Mboa</title>
 
-  <!-- Polices Google. Sans connexion internet, le navigateur utilise la police du système. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="entete">
-    <div class="entete__contenu">
-      <a class="entete__marque" href="#accueil">
-        <span class="entete__logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 8h14l-1.2 12H6.2L5 8z"/>
-            <path d="M9 8V7a3 3 0 0 1 6 0v1"/>
-          </svg>
-        </span>
-        <span class="entete__titre">Boutique Mboa</span>
-      </a>
+    <header class="entete">
+        <div class="entete__contenu">
+            <a class="entete__marque" href="#accueil">
+                <span class="entete__logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 8h14l-1.2 12H6.2L5 8z"/>
+                        <path d="M9 8V7a3 3 0 0 1 6 0v1"/>
+                    </svg>
+                </span>
+                <span class="entete__titre">Boutique Mboa</span>
+            </a>
 
-      <a class="entete__panier" href="#panier">
-        Panier
-        <span class="entete__compteur" id="compteur-panier">0</span>
-      </a>
-    </div>
-  </header>
+            <a class="entete__panier" href="#panier">
+                Panier
+                <span class="entete__compteur" id="compteur-panier">0</span>
+            </a>
+        </div>
+    </header>
 
-  <section class="hero" id="accueil">
-    <div class="hero__contenu">
-      <div class="hero__texte">
-        <h1 class="hero__titre">Les produits du pays, livrés chez vous</h1>
-        <p class="hero__intro">Épices, artisanat et soins naturels du Cameroun, réunis dans une seule boutique.</p>
-        <a class="bouton bouton--grand" href="#catalogue">Voir les produits</a>
-      </div>
-      <div class="hero__motif" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <main class="page">
-    <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
-      <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
-
-      <div class="filtres" id="filtres">
-        <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
-      </div>
-
-      <div class="grille" id="grille-produits"></div>
+    <section class="hero" id="accueil">
+        <div class="hero__contenu">
+            <div class="hero__texte">
+                <h1 class="hero__titre">Les produits du pays, livrés chez vous</h1>
+                <p class="hero__intro">Épices, artisanat et soins naturels du Cameroun, réunis dans une seule boutique.</p>
+                <a class="bouton bouton--grand" href="#catalogue">Voir les produits</a>
+            </div>
+            <div class="hero__motif" aria-hidden="true"></div>
+        </div>
     </section>
 
-    <aside class="panier" id="panier" aria-labelledby="titre-panier">
-      <h2 class="panier__titre" id="titre-panier">Mon panier</h2>
+    <main class="page">
+        <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
+            <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
 
-      <div class="panier__vide" id="panier-vide">
-        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 8h14l-1.2 12H6.2L5 8z"/>
-          <path d="M9 8V7a3 3 0 0 1 6 0v1"/>
-        </svg>
-        <p>Votre panier est vide. Ajoutez un produit pour commencer.</p>
-      </div>
+            <div class="filtres" id="filtres">
+                <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">
+                    Tous <span class="filtre__nombre"></span>
+                </button>
+                <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">
+                    Alimentation <span class="filtre__nombre"></span>
+                </button>
+                <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">
+                    Artisanat <span class="filtre__nombre"></span>
+                </button>
+                <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">
+                    Beauté <span class="filtre__nombre"></span>
+                </button>
+            </div>
 
-      <ul class="panier__liste" id="liste-panier"></ul>
+            <div class="grille" id="grille-produits"></div>
+        </section>
 
-      <div class="panier__total" aria-live="polite">
-        <span>Total</span>
-        <strong id="total-panier">0 FCFA</strong>
-      </div>
+        <aside class="panier" id="panier" aria-labelledby="titre-panier">
+            <h2 class="panier__titre" id="titre-panier">Mon panier</h2>
 
-      <button class="bouton bouton--contour" id="bouton-vider" type="button">Vider le panier</button>
-    </aside>
-  </main>
+            <div class="panier__vide" id="panier-vide">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 8h14l-1.2 12H6.2L5 8z"/>
+                    <path d="M9 8V7a3 3 0 0 1 6 0v1"/>
+                </svg>
+                <p>Votre panier est vide. Ajoutez un produit pour commencer.</p>
+            </div>
 
-  <footer class="pied">
-    <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
-  </footer>
+            <ul class="panier__liste" id="liste-panier"></ul>
 
-  <script src="scripts.js"></script>
+            <div class="panier__total" aria-live="polite">
+                <span>Total</span>
+                <strong id="total-panier">0 FCFA</strong>
+            </div>
+
+            <button class="bouton bouton--contour" id="bouton-vider" type="button">
+                Vider le panier
+            </button>
+        </aside>
+    </main>
+
+    <footer class="pied">
+        <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
