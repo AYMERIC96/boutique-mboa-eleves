@@ -116,14 +116,23 @@ function ajouterAuPanier(id) {
   afficherPanier();
 }
 
+// // Retire complètement un produit du panier
+// function retirerDuPanier(id) {
+//   panier = panier.filter(function (l) {
+//     return l.id === id;
+//   });
+
+//   afficherPanier();
+// }
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
   afficherPanier();
 }
+
 
 // Vide tout le panier
 function viderPanier() {
