@@ -27,7 +27,8 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+// Le panier est relu depuis le navigateur (localStorage) ; tableau vide s'il n'y a rien
+let panier = JSON.parse(localStorage.getItem("panier")) || []; // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let triActif = "";              // le tri choisi : "", "croissant" ou "decroissant"
 
@@ -189,6 +190,9 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+
+  // Sauvegarde le panier dans le navigateur pour le retrouver au prochain chargement
+  localStorage.setItem("panier", JSON.stringify(panier));
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
