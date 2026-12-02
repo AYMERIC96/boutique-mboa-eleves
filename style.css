@@ -603,3 +603,16 @@ body {
     animation: none;
   }
 }
+
+/* Menu de tri par prix */
+.tri {
+  display: block;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.tri select {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: inherit;
+}
