@@ -56,7 +56,6 @@ Travail **individuel**.
    git remote add upstream https://github.com/AYMERIC96/boutique-mboa-eleves.git
    git remote -v
    ```
-
 3. Crée ta branche de réparation :
 
    ```bash
@@ -195,3 +194,10 @@ Ne fusionne pas ta Pull Request et ne la ferme pas : le professeur la relit. S'i
 | `Permission denied` ou `403` au moment du push | Tu as cloné le dépôt du professeur au lieu de ton fork. Reclone avec ton pseudo. |
 | `Author identity unknown` | Configure ton identité : `git config --global user.name "Prénom Nom"` et `git config --global user.email "email@exemple.com"`. |
 | Aucun bouton « Compare & pull request » | Ta branche n'a pas été envoyée avec `git push`. |
+
+
+## Ameliorations
+1. The line calling the CSS file was wrong, with 's' and the end of style
+2. The line calling the JS file was wrong, with 's' and the end of script
+3. The line in the HTML file was wronly write
+4. 
