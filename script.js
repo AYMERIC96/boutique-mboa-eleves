@@ -58,13 +58,13 @@ function trouverProduit(id) {
 function afficherCompteursFiltres() {
   zoneFiltres.querySelectorAll(".filtre").forEach(function (bouton) {
     const categorie = bouton.dataset.categorie;
-    let nombre = produits.length;
+   let nombre = produits.length;
 
-    if (categorie === "toutes") {
-      nombre = produits.filter(function (produit) {
-        return produit.categorie === categorie;
-      }).length;
-    }
+if (categorie !== "toutes") {
+  nombre = produits.filter(function (produit) {
+    return produit.categorie === categorie;
+  }).length;
+}
 
     bouton.querySelector(".filtre__nombre").textContent = nombre;
   });
