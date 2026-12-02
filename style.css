@@ -221,7 +221,8 @@ body {
 
 /* ---------- Filtres ---------- */
 
-.recherche {
+.recherche,
+.tri {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -231,7 +232,8 @@ body {
   font-weight: 600;
 }
 
-.recherche__champ {
+.recherche__champ,
+.tri__select {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--ligne);
@@ -241,7 +243,8 @@ body {
   font: inherit;
 }
 
-.recherche__champ:focus-visible {
+.recherche__champ:focus-visible,
+.tri__select:focus-visible {
   outline: 3px solid var(--vert);
   outline-offset: 2px;
 }

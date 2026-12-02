@@ -52,6 +52,15 @@
         <input class="recherche__champ" id="recherche-produits" type="search" placeholder="Ex. savon noir" autocomplete="off">
       </label>
 
+      <label class="tri" for="tri-produits">
+        <span>Trier les produits</span>
+        <select class="tri__select" id="tri-produits">
+          <option value="defaut">Ordre par défaut</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </label>
+
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
