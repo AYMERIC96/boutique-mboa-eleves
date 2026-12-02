@@ -15,14 +15,14 @@ const produits = [
   { id: 8,  nom: "Masque sculpté",          categorie: "artisanat",    prix: 12000, icone: "🎭", couleur: "#dde8d2" },
   { id: 9,  nom: "Pagne Ankara (6 yards)",  categorie: "artisanat",    prix: 8000,  icone: "🧵", couleur: "#cfe8e0" },
   { id: 10, nom: "Bracelet en perles",      categorie: "artisanat",    prix: 1500,  icone: "📿", couleur: "#e2dcf4" },
-  { id: 11, nom: "Beurre de karité",        categorie: "beaute",       prix: 2500,  icone: "🧴", couleur: "#f4ecd8" },
-  { id: 12, nom: "Savon noir",              categorie: "beaute",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
+  { id: 11, nom: "Beurre de karité",        categorie: "beauté",       prix: 2500,  icone: "🧴", couleur: "#f4ecd8" },
+  { id: 12, nom: "Savon noir",              categorie: "beauté",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
 ];
 
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
-  beaute: "Beauté"
+  beauté: "Beauté"
 };
 
 // ---------- 2. L'état de la boutique ----------
