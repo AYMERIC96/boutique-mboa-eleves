@@ -315,13 +315,21 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
 
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
+  const boutonQuantite = evenement.target.closest("[data-quantite]");
+  if (boutonQuantite) {
+    modifierQuantite(
+      Number(boutonQuantite.dataset.quantite),
+      Number(boutonQuantite.dataset.variation)
+    );
+    return;
+  }
   const bouton = evenement.target.closest("[data-retirer]");
   if (!bouton) {
     return;
@@ -333,8 +341,11 @@ listePanier.addEventListener("click", function (evenement) {
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
 
-// ---------- 6. Démarrage ----------
+champRecherche.addEventListener("input", afficherProduits);
+selectTri.addEventListener("change", afficherProduits);
 
+// ---------- 6. Démarrage ----------
+panier = chargerPanier();
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
