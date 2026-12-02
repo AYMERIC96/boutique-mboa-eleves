@@ -603,3 +603,16 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Tri par prix ---------- */
+.tri {
+  font: inherit;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+  padding: 7px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--carte);
+  color: var(--encre);
+  cursor: pointer;
+}
