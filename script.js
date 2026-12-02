@@ -293,3 +293,4 @@ champRecherche.addEventListener("input", function () {
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
+//<<SIDJE VIANI Horlan matricule : 25G01207 >>
