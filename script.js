@@ -142,7 +142,8 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
@@ -164,10 +165,8 @@ function afficherPanier() {
   let html = "";
 
   panier.forEach(function (ligne) {
-    console.log(ligne.id);
     const produit = trouverProduit(ligne.id);
-    console.log("voici ca");
-    console.log(produit)
+
     html += `
       <li class="ligne">
         <div class="ligne__vignette" aria-hidden="true" style="background: ${produit.couleur}">${produit.icone}</div>
@@ -239,7 +238,6 @@ grilleProduits.addEventListener("click", function (evenement) {
   ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
-  console.log("isworking")
 });
 
 // Clic sur « Retirer »
