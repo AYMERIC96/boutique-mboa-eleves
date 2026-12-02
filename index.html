@@ -29,6 +29,11 @@
         Panier
         <span class="entete__compteur" id="compteur-panier">0</span>
       </a>
+      <div class="entete__actions">
+        <button class="bouton bouton--contour bouton--petit" id="bouton-theme" type="button" aria-pressed="false">
+          Mode sombre
+        </button>
+
     </div>
   </header>
 
@@ -47,11 +52,34 @@
     <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
       <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
 
+      <div class="barre-outils">
+        <div class="champ-recherche">
+          <label class="sr-only" for="recherche-produit">Rechercher un produit</label>
+          <input
+            class="champ-texte"
+            id="recherche-produit"
+            type="search"
+            placeholder="Rechercher (ex. miel, raphia, karité...)"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="champ-tri">
+          <label for="tri-prix">Trier par :</label>
+          <select class="select-tri" id="tri-prix">
+            <option value="defaut">Pertinence</option>
+            <option value="prix-croissant">Prix : croissant</option>
+            <option value="prix-decroissant">Prix : décroissant</option>
+          </select>
+        </div>
+      </div>
+
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <button class="filtre" type="button" data-categorie="favoris" aria-pressed="false">Favoris <span class="filtre__nombre" id="compteur-favoris">0</span></button>
       </div>
 
       <div class="grille" id="grille-produits"></div>
@@ -70,15 +98,75 @@
 
       <ul class="panier__liste" id="liste-panier"></ul>
 
-      <div class="panier__total" aria-live="polite">
-        <span>Total</span>
-        <strong id="total-panier">0 FCFA</strong>
+      <<div class="zone-promo" id="zone-promo">
+        <label class="label-petit" for="input-promo">Code promo (ex. MBOA10, MBOA2000)</label>
+        <div class="ligne-promo">
+          <input class="champ-texte champ-texte--compact" id="input-promo" type="text" placeholder="Entrez un code">
+          <button class="bouton bouton--contour bouton--petit" id="bouton-promo" type="button">Appliquer</button>
+        </div>
+        <p class="message-promo" id="message-promo" aria-live="polite"></p>
       </div>
 
-      <button class="bouton bouton--contour" id="bouton-vider" type="button">Vider le panier</button>
-    </aside>
-  </main>
+      <div class="panier__recap" id="panier-recap" aria-live="polite">
+        <div class="panier__ligne-resume">
+          <span>Sous-total</span>
+          <span id="sous-total-panier">0 FCFA</span>
+        </div>
+        <div class="panier__ligne-resume panier__remise" id="ligne-remise" hidden>
+          <span>Remise (<span id="code-applique-label"></span>)</span>
+          <span id="montant-remise">-0 FCFA</span>
+        </div>
+        <div class="panier__total">
+          <span>Total</span>
+          <strong id="total-panier">0 FCFA</strong>
+        </div>
+      </div>
 
+      <div class="panier__actions">
+        <button class="bouton bouton--principal" id="bouton-ouvrir-commande" type="button" disabled>Commander</button>
+        <button class="bouton bouton--contour" id="bouton-vider" type="button" disabled>Vider le panier</button>
+      </div>
+
+      <form class="formulaire-commande" id="formulaire-commande" novalidate hidden>
+        <h3 class="formulaire-commande__titre">Finaliser la commande</h3>
+
+        <div class="champ-groupe">
+          <label for="cmd-nom">Nom complet *</label>
+          <input class="champ-texte" id="cmd-nom" name="nom" type="text" placeholder="Ex. Yvan Mbog">
+          <span class="erreur-champ" id="err-nom"></span>
+        </div>
+
+        <div class="champ-groupe">
+          <label for="cmd-telephone">Téléphone *</label>
+          <input class="champ-texte" id="cmd-telephone" name="telephone" type="tel" placeholder="Ex. 670 00 00 00">
+          <span class="erreur-champ" id="err-telephone"></span>
+        </div>
+
+        <div class="champ-groupe">
+          <label for="cmd-adresse">Ville et quartier de livraison *</label>
+          <input class="champ-texte" id="cmd-adresse" name="adresse" type="text" placeholder="Ex. Douala, Maképé">
+          <span class="erreur-champ" id="err-adresse"></span>
+        </div>
+
+        <div class="champ-groupe">
+          <label for="cmd-paiement">Mode de paiement *</label>
+          <select class="select-tri select-tri--pleine" id="cmd-paiement" name="paiement">
+            <option value="">Choisir un mode</option>
+            <option value="Orange Money">Orange Money</option>
+            <option value="MTN Mobile Money">MTN Mobile Money</option>
+            <option value="Espèces à la livraison">Espèces à la livraison</option>
+          </select>
+          <span class="erreur-champ" id="err-paiement"></span>
+        </div>
+
+        <button class="bouton bouton--principal bouton--pleine" type="submit">Valider la commande</button>
+      </form>
+
+      <div class="confirmation-commande" id="confirmation-commande" role="status" aria-live="polite" hidden></div></aside>
+  </main>
+<button class="bouton-haut" id="bouton-haut" type="button" aria-label="Retour en haut de page" hidden>
+    ↑ Haut
+  </button>
   <footer class="pied">
     <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
   </footer>
