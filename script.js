@@ -27,6 +27,10 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
+
+const CLE_PANIER = "boutique-mboa-panier";
+
+
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 
@@ -39,6 +43,9 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const champRecherche = document.getElementById("recherche-produits");
+const selectTri = document.getElementById("tri-prix");
+
 
 // ---------- 4. Les fonctions ----------
 
@@ -72,13 +79,32 @@ function afficherCompteursFiltres() {
 
 // Affiche les cartes produits (en tenant compte du filtre actif)
 function afficherProduits() {
-  let liste = produits;
+  const recherche = champRecherche.value.trim().toLocaleLowerCase("fr");
+  let liste = produits.slice();
 
   if (categorieActive !== "toutes") {
-    liste = produits.filter(function (produit) {
+    liste = liste.filter(function (produit) {
       return produit.categorie === categorieActive;
     });
   }
+
+  if (recherche) {
+    liste = liste.filter(function (produit) {
+      return produit.nom.toLocaleLowerCase("fr").includes(recherche);
+    });
+  }
+
+  if (selectTri.value === "croissant") {
+    liste.sort(function (a, b) { return a.prix - b.prix; });
+  } else if (selectTri.value === "decroissant") {
+    liste.sort(function (a, b) { return b.prix - a.prix; });
+  }
+
+  if (liste.length === 0) {
+    grilleProduits.innerHTML = '<p class="grille__vide">Aucun produit ne correspond à votre recherche.</p>';
+    return;
+  }
+
 
   let html = "";
   liste.forEach(function (produit) {
