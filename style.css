@@ -618,6 +618,79 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Code promo ---------- */
+
+.promo {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ligne);
+}
+
+.promo__libelle {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.promo__aide {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: var(--encre-douce);
+}
+
+.promo__champ {
+  display: flex;
+  gap: 8px;
+}
+
+.promo__saisie {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.promo__saisie:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.promo__message {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--encre-douce);
+}
+
+.promo__message--succes {
+  color: var(--vert-fonce);
+  font-weight: 600;
+}
+
+.promo__message--erreur {
+  color: var(--rouge);
+}
+
+.panier__remise {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--vert-pale);
+  color: var(--vert-fonce);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .panier__total {
   display: flex;
   align-items: baseline;

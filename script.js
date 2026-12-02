@@ -25,12 +25,18 @@ const nomsCategories = {
   beaute: "Beauté"
 };
 
+// Codes promo acceptés : le nombre est le pourcentage de réduction
+const codesPromo = {
+  MBOA10: 10
+};
+
 // ---------- 2. L'état de la boutique ----------
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let ordreTri = "defaut";        // l'ordre d'affichage des produits
 let recherche = "";             // le texte saisi dans la barre de recherche
+let codePromoApplique = null;   // le code promo validé, ou null
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -45,6 +51,12 @@ const selectTri = document.getElementById("tri-produits");
 const resultatsProduits = document.getElementById("resultats-produits");
 const champRecherche = document.getElementById("recherche-produits");
 const grilleVide = document.getElementById("grille-vide");
+const formulairePromo = document.getElementById("formulaire-promo");
+const champCodePromo = document.getElementById("code-promo");
+const messagePromo = document.getElementById("message-promo");
+const ligneRemise = document.getElementById("ligne-remise");
+const libelleRemise = document.getElementById("libelle-remise");
+const montantRemise = document.getElementById("montant-remise");
 
 // ---------- 4. Les fonctions ----------
 
@@ -159,9 +171,12 @@ function retirerDuPanier(id) {
   afficherPanier();
 }
 
-// Vide tout le panier
+// Vide tout le panier et retire le code promo
 function viderPanier() {
   panier = [];
+  codePromoApplique = null;
+  champCodePromo.value = "";
+  afficherMessagePromo("", "");
   afficherPanier();
 }
 
@@ -175,6 +190,25 @@ function calculerTotal() {
   });
 
   return total;
+}
+
+// Calcule la réduction en FCFA selon le code promo appliqué
+function calculerRemise() {
+  if (!codePromoApplique) {
+    return 0;
+  }
+
+  return Math.round(calculerTotal() * codesPromo[codePromoApplique] / 100);
+}
+
+// Affiche un message sous le champ du code promo
+function afficherMessagePromo(texte, type) {
+  messagePromo.textContent = texte;
+  messagePromo.classList.remove("promo__message--succes", "promo__message--erreur");
+
+  if (type) {
+    messagePromo.classList.add("promo__message--" + type);
+  }
 }
 
 // Compte le nombre d'articles dans le panier
@@ -208,10 +242,19 @@ function afficherPanier() {
       </li>`;
   });
 
+  const remise = calculerRemise();
+
   listePanier.innerHTML = html;
   panierVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
-  totalPanier.textContent = formaterPrix(calculerTotal());
+  ligneRemise.hidden = remise === 0;
+
+  if (remise > 0) {
+    libelleRemise.textContent = "Remise (" + codePromoApplique + ", " + codesPromo[codePromoApplique] + " %)";
+    montantRemise.textContent = formaterPrix(-remise);
+  }
+
+  totalPanier.textContent = formaterPrix(calculerTotal() - remise);
   compteurPanier.textContent = compterArticles();
 }
 
@@ -265,6 +308,33 @@ selectTri.addEventListener("change", function () {
 champRecherche.addEventListener("input", function () {
   recherche = champRecherche.value;
   afficherProduits();
+});
+
+// Envoi du formulaire de code promo
+formulairePromo.addEventListener("submit", function (evenement) {
+  evenement.preventDefault();
+
+  const code = champCodePromo.value.trim().toUpperCase();
+
+  if (code === "") {
+    afficherMessagePromo("Saisissez un code promo.", "erreur");
+    return;
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(codesPromo, code)) {
+    afficherMessagePromo("Ce code promo n'est pas valide.", "erreur");
+    return;
+  }
+
+  if (code === codePromoApplique) {
+    afficherMessagePromo("Le code " + code + " est déjà appliqué.", "");
+    return;
+  }
+
+  codePromoApplique = code;
+  champCodePromo.value = code;
+  afficherMessagePromo("Code " + code + " appliqué : " + codesPromo[code] + " % de réduction.", "succes");
+  afficherPanier();
 });
 
 // Clic sur « Ajouter »
