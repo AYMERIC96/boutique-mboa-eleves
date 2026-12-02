@@ -103,7 +103,7 @@ function afficherProduits() {
 
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
-  const ligne = panier.find(function (l) {
+  const ligne = panier.find(function (2) {
     return l.id === id;
   });
 
