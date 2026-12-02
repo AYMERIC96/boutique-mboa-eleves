@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+const CLE_PANIER = "boutique-mboa-panier"; // nom sous lequel le panier est rangé dans le navigateur
 let triActif = "defaut";        // le tri choisi
 let texteRecherche = "";        // le texte tapé dans la recherche
 
@@ -72,6 +73,30 @@ function afficherCompteursFiltres() {
 
     bouton.querySelector(".filtre__nombre").textContent = nombre;
   });
+}
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+}
+
+// Relit le panier enregistré (s'il existe)
+function chargerPanier() {
+  const texte = localStorage.getItem(CLE_PANIER);
+  if (texte === null) {
+    return;
+  }
+
+  try {
+    const donnees = JSON.parse(texte);
+    if (Array.isArray(donnees)) {
+      // On ne garde que les lignes dont le produit existe vraiment
+      panier = donnees.filter(function (ligne) {
+        return trouverProduit(ligne.id) !== undefined;
+      });
+    }
+  } catch (erreur) {
+    panier = []; // données abîmées : on repart d'un panier vide
+  }
 }
 
 // Affiche les cartes produits (en tenant compte du filtre actif)
