@@ -34,6 +34,7 @@ let categorieActive = "toutes"; // le filtre choisi
 // ---------- 3. Les éléments de la page ----------
 const selectTri = document.getElementById("tri-prix");
 const champRecherche = document.getElementById("recherche-produit");
+const compteurResultats = document.getElementById("compteur-resultats");
 const grilleProduits = document.getElementById("grille-produits");
 const listePanier = document.getElementById("liste-panier");
 const panierVide = document.getElementById("panier-vide");
@@ -91,6 +92,10 @@ function afficherProduits() {
     liste.sort((a, b) => a.prix - b.prix);
   } else if (ordreTri === "decroissant") {
     liste.sort((a, b) => b.prix - a.prix);
+  }
+  if (compteurResultats) {
+    compteurResultats.textContent =
+      liste.length + (liste.length > 1 ? " produits trouvés" : " produit trouvé");
   }
   let html = "";
   liste.forEach(function (produit) {
