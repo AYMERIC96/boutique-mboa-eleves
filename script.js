@@ -127,12 +127,15 @@ function afficherProduits() {
   grilleProduits.innerHTML = html;
 }
 
+
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
+  id = Number(id);
   const ligne = panier.find(function (l) {
     return l.id === id;
   });
 
+  
   if (ligne) {
     ligne.quantite = ligne.quantite + 1;
   } else {
@@ -168,6 +171,7 @@ function calculerTotal() {
 
   return total;
 }
+
 
 // Compte le nombre d'articles dans le panier
 function compterArticles() {
@@ -317,7 +321,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(Number(bouton.dataset.id));
+  ajouterAuPanier(bouton.dataset.id);
   animerCompteur();
   confirmerAjout(bouton);
 });
