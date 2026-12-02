@@ -610,3 +610,16 @@ body {
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
+/* ---------- Recherche ---------- */
+.recherche {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.recherche input {
+  flex: 1;
+  max-width: 320px;
+  padding: 0.5rem 0.75rem;
+}
