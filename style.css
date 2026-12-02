@@ -228,6 +228,40 @@ body {
   margin-bottom: 20px;
 }
 
+/* ---------- Barre d'outils (tri) ---------- */
+
+.barre-outils {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.tri__liste {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.tri__liste:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
 .filtre {
   display: inline-flex;
   align-items: center;
