@@ -28,7 +28,8 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+const CLE_PANIER = "boutique-mboa-panier";
+let panier = chargerPanier(); // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let rechercheActive = "";
 let triActif = "defaut";
@@ -58,6 +59,41 @@ function normaliserTexte(texte) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+}
+
+function chargerPanier() {
+  try {
+    const donnees = localStorage.getItem(CLE_PANIER);
+
+    if (!donnees) {
+      return [];
+    }
+
+    const panierEnregistre = JSON.parse(donnees);
+
+    if (!Array.isArray(panierEnregistre)) {
+      return [];
+    }
+
+    return panierEnregistre.filter(function (ligne) {
+      return ligne
+        && Number.isInteger(ligne.id)
+        && Number.isInteger(ligne.quantite)
+        && ligne.quantite > 0
+        && trouverProduit(ligne.id);
+    }).map(function (ligne) {
+      return { id: ligne.id, quantite: ligne.quantite };
+    });
+  } catch (erreur) {
+    return [];
+  }
+}
+
+function sauvegarderPanier() {
+  try {
+    localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+  } catch (erreur) {
+  }
 }
 
 // Retrouve un produit à partir de son numéro
@@ -215,6 +251,7 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+  sauvegarderPanier();
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
