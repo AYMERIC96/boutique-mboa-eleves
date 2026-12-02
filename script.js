@@ -147,6 +147,24 @@ function ajouterAuPanier(id) {
   afficherPanier();
 }
 
+function modifierQuantite(id, variation) {
+  const ligne = panier.find(function (l) {
+    return l.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  if (ligne.quantite + variation <= 0) {
+    retirerDuPanier(id);
+    return;
+  }
+
+  ligne.quantite += variation;
+  afficherPanier();
+}
+
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
@@ -196,7 +214,12 @@ function afficherPanier() {
         <div class="ligne__vignette" aria-hidden="true" style="background: ${produit.couleur}">${produit.icone}</div>
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
-          <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
+          <p class="ligne__detail">
+            <button class="quantite__bouton" type="button" data-variation="-1" data-id="${produit.id}" aria-label="Diminuer la quantité de ${produit.nom}">−</button>
+            <span class="quantite__valeur">${ligne.quantite}</span>
+            <button class="quantite__bouton" type="button" data-variation="1" data-id="${produit.id}" aria-label="Augmenter la quantité de ${produit.nom}">+</button>
+            <span>× ${formaterPrix(produit.prix)}</span>
+          </p>
         </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
@@ -275,6 +298,12 @@ grilleProduits.addEventListener("click", function (evenement) {
 
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
+  const boutonQuantite = evenement.target.closest("[data-variation]");
+  if (boutonQuantite) {
+    modifierQuantite(Number(boutonQuantite.dataset.id), Number(boutonQuantite.dataset.variation));
+    return;
+  }
+
   const bouton = evenement.target.closest("[data-retirer]");
   if (!bouton) {
     return;

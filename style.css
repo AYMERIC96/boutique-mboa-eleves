@@ -450,6 +450,7 @@ body {
 .tri-prix select:focus-visible,
 .catalogue__recherche input:focus-visible,
 .lien:focus-visible,
+.quantite__bouton:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {
   outline: 3px solid var(--encre);
@@ -545,10 +546,41 @@ body {
 }
 
 .ligne__detail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 2px 0 0;
   font-size: 0.85rem;
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
+}
+
+.quantite__bouton {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantite__bouton:hover {
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+.quantite__valeur {
+  min-width: 1ch;
+  color: var(--encre);
+  font-weight: 700;
+  text-align: center;
 }
 
 .ligne__droite {
