@@ -154,6 +154,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  mettreAJourPanier();
 }
 
 // Calcule le total à payer
@@ -162,7 +163,7 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
@@ -248,12 +249,12 @@ function afficherPanier() {
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
           <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
-         <div class="ligne__quantite">
+          <div class="ligne__quantite">
             <button class="bouton-quantite" type="button" data-variation="-1" data-quantite="${produit.id}" aria-label="Retirer une unité de ${produit.nom}">−</button>
             <span>${ligne.quantite}</span>
             <button class="bouton-quantite" type="button" data-variation="1" data-quantite="${produit.id}" aria-label="Ajouter une unité de ${produit.nom}">+</button>
-          </div>      
           </div>
+        </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
           <button class="lien" type="button" data-retirer="${produit.id}">Retirer</button>
@@ -267,6 +268,7 @@ function afficherPanier() {
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
 }
+
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
 function animerCompteur() {
