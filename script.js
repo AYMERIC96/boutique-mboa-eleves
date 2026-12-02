@@ -27,7 +27,8 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = JSON.parse(localStorage.getItem("panier")) || []; // panier sauvegardé
+            // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes";
 let ordreTri = ""; // tri choisi
  // le filtre choisi
@@ -268,3 +269,4 @@ document.getElementById("bouton-sombre").addEventListener("click", function () {
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
+ localStorage.setItem("panier", JSON.stringify(panier)); // sauvegarde
