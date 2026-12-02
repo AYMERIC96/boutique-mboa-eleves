@@ -285,7 +285,13 @@ body {
   font-weight: 600;
 }
 
-.champ-catalogue select {
+.champ-catalogue--recherche {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.champ-catalogue select,
+.champ-catalogue input {
   width: 100%;
   min-height: 40px;
   padding: 6px 10px;
@@ -294,6 +300,11 @@ body {
   background: var(--carte);
   color: var(--encre);
   font: inherit;
+}
+
+.catalogue__message {
+  margin: 0;
+  color: var(--encre-douce);
 }
 
 /* ---------- Grille de produits ---------- */

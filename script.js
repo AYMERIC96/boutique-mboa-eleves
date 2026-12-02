@@ -41,6 +41,8 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selecteurTri = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche-produits");
+const resultatRecherche = document.getElementById("resultat-recherche");
 
 // ---------- 4. Les fonctions ----------
 
@@ -72,13 +74,25 @@ function afficherCompteursFiltres() {
   });
 }
 
-// Affiche les cartes produits selon le filtre et le tri actifs
+// Permet de rechercher « karité » en saisissant « karite ».
+function normaliserRecherche(texte) {
+  return texte.toLocaleLowerCase("fr").normalize("NFD").replace(/\p{M}/gu, "");
+}
+
+// Affiche les cartes produits selon la catégorie, la recherche et le tri
 function afficherProduits() {
   let liste = produits;
 
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  const terme = normaliserRecherche(champRecherche.value.trim());
+  if (terme !== "") {
+    liste = liste.filter(function (produit) {
+      return normaliserRecherche(produit.nom).includes(terme);
     });
   }
 
@@ -108,6 +122,7 @@ function afficherProduits() {
       </article>`;
   });
 
+  resultatRecherche.textContent = liste.length === 0 ? "Aucun produit trouvé." : "";
   grilleProduits.innerHTML = html;
 }
 
@@ -235,6 +250,8 @@ selecteurTri.addEventListener("change", function () {
   triPrix = selecteurTri.value;
   afficherProduits();
 });
+
+champRecherche.addEventListener("input", afficherProduits);
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {

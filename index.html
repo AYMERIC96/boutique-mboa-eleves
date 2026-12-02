@@ -55,6 +55,10 @@
       </div>
 
       <div class="outils-catalogue">
+        <label class="champ-catalogue champ-catalogue--recherche">
+          <span>Rechercher un produit</span>
+          <input id="recherche-produits" type="search">
+        </label>
         <label class="champ-catalogue">
           <span>Trier par prix</span>
           <select id="tri-prix">
@@ -65,6 +69,7 @@
         </label>
       </div>
 
+      <p class="catalogue__message" id="resultat-recherche" role="status"></p>
       <div class="grille" id="grille-produits"></div>
     </section>
 
