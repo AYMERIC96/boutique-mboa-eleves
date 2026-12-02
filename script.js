@@ -41,6 +41,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
+const triPrix = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -80,6 +81,12 @@ function afficherProduits() {
     const bonNom = produit.nom.toLowerCase().includes(recherche);
     return bonneCategorie && bonNom;
   });
+
+  if (triPrix.value === "croissant") {
+    liste.sort(function (a, b) { return a.prix - b.prix; });
+  } else if (triPrix.value === "decroissant") {
+    liste.sort(function (a, b) { return b.prix - a.prix; });
+  }
 
   if (liste.length === 0) {
     grilleProduits.innerHTML = '<p class="catalogue__vide">Aucun produit ne correspond à votre recherche.</p>';
@@ -285,6 +292,11 @@ boutonVider.addEventListener("click", viderPanier);
 
 // Recherche instantanée dans le nom et la catégorie des produits
 champRecherche.addEventListener("input", function () {
+  afficherProduits();
+});
+
+// Change instantanément l'ordre des produits selon le prix
+triPrix.addEventListener("change", function () {
   afficherProduits();
 });
 
