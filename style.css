@@ -247,6 +247,34 @@ body {
   outline-offset: 2px;
 }
 
+.tri {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tri__etiquette {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tri__choix {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.tri__choix:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
 .grille__vide {
   grid-column: 1 / -1;
   margin: 0;

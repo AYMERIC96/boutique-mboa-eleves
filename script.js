@@ -40,6 +40,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
+const choixTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -85,6 +86,16 @@ function afficherProduits() {
   if (recherche) {
     liste = liste.filter(function (produit) {
       return produit.nom.toLocaleLowerCase("fr").includes(recherche);
+    });
+  }
+
+  if (choixTri.value === "croissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (choixTri.value === "decroissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
 
@@ -236,6 +247,7 @@ zoneFiltres.addEventListener("click", function (evenement) {
 
 // Recherche dans le catalogue
 champRecherche.addEventListener("input", afficherProduits);
+choixTri.addEventListener("change", afficherProduits);
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
