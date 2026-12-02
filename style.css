@@ -603,3 +603,38 @@ body {
     animation: none;
   }
 }
+
+
+/* ---------- Gestion des quantités dans le panier ---------- */
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.quantite__bouton {
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--ligne);
+  border-radius: 7px;
+  background: var(--vert-pale);
+  color: var(--vert-fonce);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantite__bouton:hover {
+  background: var(--vert);
+  color: white;
+}
+
+.quantite__nombre {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
