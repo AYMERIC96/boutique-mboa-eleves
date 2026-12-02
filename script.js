@@ -25,10 +25,42 @@ const nomsCategories = {
   beaute: "Beauté"
 };
 
+const CLE_SAUVEGARDE = "panier-mboa";
+
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = chargerPanier();   // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+
+// Relit le panier sauvegardé dans le navigateur (sans jamais planter)
+function chargerPanier() {
+  try {
+    const sauvegarde = JSON.parse(localStorage.getItem(CLE_SAUVEGARDE));
+    if (!Array.isArray(sauvegarde)) {
+      return [];
+    }
+    // On garde seulement les lignes valides, avec un produit qui existe encore
+    return sauvegarde.filter(function (ligne) {
+      return (
+        ligne &&
+        Number.isInteger(ligne.quantite) &&
+        ligne.quantite > 0 &&
+        produits.some(function (p) { return p.id === ligne.id; })
+      );
+    });
+  } catch (erreur) {
+    return [];
+  }
+}
+
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  try {
+    localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(panier));
+  } catch (erreur) {
+    // Stockage indisponible (navigation privée, etc.) : on continue sans sauvegarde
+  }
+}
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -103,6 +135,10 @@ function afficherProduits() {
 
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
+  if (!trouverProduit(id)) {
+    return; // produit inconnu : on ne fait rien
+  }
+
   const ligne = panier.find(function (l) {
     return l.id === id;
   });
@@ -119,15 +155,24 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
   afficherPanier();
 }
 
-// Vide tout le panier
+// Vide tout le panier (après confirmation)
 function viderPanier() {
+  if (panier.length === 0) {
+    return;
+  }
+
+  if (!confirm("Vider tout le panier ?")) {
+    return;
+  }
+
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
@@ -136,18 +181,18 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total = total + produit.prix * ligne.quantite;
   });
 
   return total;
 }
 
-// Compte le nombre d'articles dans le panier
+// Compte le nombre d'articles dans le panier (en tenant compte des quantités)
 function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre = nombre + ligne.quantite;
   });
 
   return nombre;
@@ -178,6 +223,8 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+
+  sauvegarderPanier();
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
@@ -214,7 +261,7 @@ zoneFiltres.addEventListener("click", function (evenement) {
   // Met en avant le filtre choisi
   zoneFiltres.querySelectorAll(".filtre").forEach(function (b) {
     b.classList.toggle("filtre--actif", b === bouton);
-    b.setAttribute("aria-pressed", b === bouton);
+    b.setAttribute("aria-pressed", String(b === bouton));
   });
 
   afficherProduits();
@@ -227,7 +274,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });

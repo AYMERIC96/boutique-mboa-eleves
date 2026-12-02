@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="entete">
@@ -51,7 +51,7 @@
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
       </div>
 
       <div class="grille" id="grille-produits"></div>
@@ -80,9 +80,10 @@
   </main>
 
   <footer class="pied">
-    <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
+    <marquee behavior="scroll" direction="left">Suivez-nous sur nos réseaux sociaux pour ne rien rater de nos dernières nouveautés !</marquee>
+    <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA) .</p>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
