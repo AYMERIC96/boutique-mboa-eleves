@@ -123,11 +123,10 @@ function retirerDuPanier(id) {
 
   afficherPanier();
 }
-// Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
-
 // Calcule le total à payer
 function calculerTotal() {
   let total = 0;
