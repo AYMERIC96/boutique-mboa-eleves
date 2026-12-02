@@ -60,7 +60,7 @@ function afficherCompteursFiltres() {
     const categorie = bouton.dataset.categorie;
     let nombre = produits.length;
 
-    if (categorie !== "toutes") {
+    if (categorie === "toutes") {
       nombre = produits.filter(function (produit) {
         return produit.categorie === categorie;
       }).length;
@@ -227,7 +227,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+ ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
