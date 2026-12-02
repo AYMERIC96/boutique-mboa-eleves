@@ -27,7 +27,8 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+const clePanier = "boutique-mboa-panier";
+let panier = chargerPanier();  // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let triPrix = "catalogue";
 
@@ -126,6 +127,31 @@ function afficherProduits() {
   grilleProduits.innerHTML = html;
 }
 
+// Récupère uniquement les lignes valides de la sauvegarde locale.
+function chargerPanier() {
+  try {
+    const lignes = JSON.parse(localStorage.getItem(clePanier));
+    if (Array.isArray(lignes)) {
+      return lignes.filter(function (ligne) {
+        return ligne && trouverProduit(ligne.id) &&
+          Number.isSafeInteger(ligne.quantite) && ligne.quantite > 0;
+      });
+    }
+  } catch {
+    // Le panier démarre vide si le stockage est bloqué ou illisible.
+  }
+  return [];
+}
+
+function enregistrerEtAfficherPanier() {
+  try {
+    localStorage.setItem(clePanier, JSON.stringify(panier));
+  } catch {
+    // Le panier reste utilisable en mémoire si la sauvegarde échoue.
+  }
+  afficherPanier();
+}
+
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
   const ligne = panier.find(function (l) {
@@ -138,7 +164,7 @@ function ajouterAuPanier(id) {
     panier.push({ id: id, quantite: 1 });
   }
 
-  afficherPanier();
+  enregistrerEtAfficherPanier();
 }
 
 // Retire complètement un produit du panier
@@ -147,13 +173,13 @@ function retirerDuPanier(id) {
     return l.id !== id;
   });
 
-  afficherPanier();
+  enregistrerEtAfficherPanier();
 }
 
 // Vide tout le panier
 function viderPanier() {
   panier = [];
-  afficherPanier();
+  enregistrerEtAfficherPanier();
 }
 
 // Calcule le total à payer
