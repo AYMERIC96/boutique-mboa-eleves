@@ -30,6 +30,7 @@ const nomsCategories = {
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let triPrix = "defaut"; // mode de tri choisi
+let rechercheActive = "";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -41,6 +42,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTriPrix = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche-produits");
 
 // ---------- 4. Les fonctions ----------
 
@@ -90,6 +92,14 @@ function afficherProduits() {
   } else if (triPrix === "decroissant") {
     liste = [...liste].sort(function (a, b) {
       return b.prix - a.prix;
+    });
+  }
+
+  // Filtre par recherche
+  if (rechercheActive) {
+    liste = liste.filter(function (produit) {
+      const terme = rechercheActive.toLowerCase();
+      return produit.nom.toLowerCase().includes(terme) || nomsCategories[produit.categorie].toLowerCase().includes(terme);
     });
   }
 
@@ -262,6 +272,12 @@ boutonVider.addEventListener("click", viderPanier);
 // Clic sur le sélecteur de tri par prix
 selectTriPrix.addEventListener("change", function () {
   triPrix = selectTriPrix.value;
+  afficherProduits();
+});
+
+// Clic dans le champ de recherche
+champRecherche.addEventListener("input", function () {
+  rechercheActive = champRecherche.value.trim();
   afficherProduits();
 });
 

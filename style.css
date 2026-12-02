@@ -628,3 +628,20 @@ body {
 .tri select {
   padding: 8px 10px;
 }
+
+.recherche {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.recherche label {
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.recherche input {
+  width: 100%;
+  padding: 10px 12px;
+}
