@@ -30,6 +30,7 @@ const nomsCategories = {
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 
+let triActif = "aucun";        // le tri choisi : "aucun", "croissant" ou "decroissant"
 // ---------- 3. Les éléments de la page ----------
 
 const grilleProduits = document.getElementById("grille-produits");
@@ -39,6 +40,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const menuTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -77,6 +79,18 @@ function afficherProduits() {
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  
+  // Trie une copie de la liste selon le prix
+  if (triActif === "croissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "decroissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
 
@@ -220,6 +234,13 @@ zoneFiltres.addEventListener("click", function (evenement) {
 
   afficherProduits();
 });
+
+// Changement du tri par prix
+menuTri.addEventListener("change", function () {
+  triActif = menuTri.value;
+  afficherProduits();
+});
+
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
