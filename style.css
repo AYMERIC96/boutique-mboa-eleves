@@ -221,6 +221,23 @@ body {
 
 /* ---------- Filtres ---------- */
 
+.tri {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.tri select {
+  padding: 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
 .filtres {
   display: flex;
   flex-wrap: wrap;

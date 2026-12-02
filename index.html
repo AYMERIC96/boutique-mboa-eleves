@@ -47,6 +47,15 @@
     <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
       <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
 
+      <div class="tri">
+        <label for="tri-prix">Trier par</label>
+        <select id="tri-prix">
+          <option value="defaut">Par défaut</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </div>
+
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
