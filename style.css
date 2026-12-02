@@ -259,13 +259,41 @@ body {
   text-align: center;
 }
 
+.catalogue__vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--ligne);
+  border-radius: var(--rayon);
+  color: var(--encre-douce);
+  text-align: center;
+}
+
 .tri-prix {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.catalogue__recherche {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: auto;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.catalogue__recherche input {
+  width: min(220px, 70vw);
+  padding: 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
 }
 
 .tri-prix select {
@@ -420,6 +448,7 @@ body {
 .bouton:focus-visible,
 .filtre:focus-visible,
 .tri-prix select:focus-visible,
+.catalogue__recherche input:focus-visible,
 .lien:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {

@@ -52,6 +52,9 @@
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <label class="catalogue__recherche" for="recherche-produits">Rechercher
+          <input id="recherche-produits" type="search" placeholder="Nom ou catégorie" autocomplete="off">
+        </label>
         <label class="tri-prix" for="tri-prix">Trier par prix
           <select id="tri-prix">
             <option value="defaut">Ordre du catalogue</option>
@@ -61,7 +64,7 @@
         </label>
       </div>
 
-      <div class="grille" id="grille-produits"></div>
+      <div class="grille" id="grille-produits" aria-live="polite"></div>
     </section>
 
     <aside class="panier" id="panier" aria-labelledby="titre-panier">

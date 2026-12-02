@@ -41,12 +41,17 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const triPrix = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche-produits");
 
 // ---------- 4. Les fonctions ----------
 
 // Transforme 2500 en "2 500 FCFA"
 function formaterPrix(montant) {
   return montant.toLocaleString("fr-FR") + " FCFA";
+}
+
+function normaliserTexte(texte) {
+  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
 }
 
 // Retrouve un produit à partir de son numéro
@@ -82,6 +87,15 @@ function afficherProduits() {
     });
   }
 
+  const recherche = normaliserTexte(champRecherche.value.trim());
+  if (recherche) {
+    liste = liste.filter(function (produit) {
+      const nom = normaliserTexte(produit.nom);
+      const categorie = normaliserTexte(nomsCategories[produit.categorie]);
+      return nom.includes(recherche) || categorie.includes(recherche);
+    });
+  }
+
   if (ordrePrix === "croissant") {
     liste = liste.slice().sort(function (a, b) {
       return a.prix - b.prix;
@@ -90,6 +104,11 @@ function afficherProduits() {
     liste = liste.slice().sort(function (a, b) {
       return b.prix - a.prix;
     });
+  }
+
+  if (liste.length === 0) {
+    grilleProduits.innerHTML = '<p class="catalogue__vide">Aucun produit ne correspond à votre recherche.</p>';
+    return;
   }
 
   let html = "";
@@ -235,6 +254,10 @@ zoneFiltres.addEventListener("click", function (evenement) {
 
 triPrix.addEventListener("change", function () {
   ordrePrix = triPrix.value;
+  afficherProduits();
+});
+
+champRecherche.addEventListener("input", function () {
   afficherProduits();
 });
 
