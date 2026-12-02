@@ -28,6 +28,19 @@
   --police: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+body.mode-sombre {
+  color-scheme: dark;
+
+  --fond: #0f1612;
+  --carte: #17211b;
+  --encre: #edf3ee;
+  --encre-douce: #9fb0a5;
+  --vert: #158f52;
+  --vert-fonce: #0d6e3e;
+  --vert-pale: #1c3326;
+  --ligne: #29382f;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -46,6 +59,15 @@ body {
   background: var(--fond);
   color: var(--encre);
   line-height: 1.5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ---------- En-tête (reste visible quand on défile) ---------- */
@@ -96,7 +118,7 @@ body {
   height: 36px;
   border-radius: 10px;
   background: var(--jaune);
-  color: var(--encre);
+  color: #14211a;
 }
 
 .entete__titre {
@@ -104,6 +126,24 @@ body {
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.01em;
+}
+
+.entete__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.entete__actions .bouton--contour {
+  width: auto;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.entete__actions .bouton--contour:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .entete__panier {
@@ -131,7 +171,7 @@ body {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--jaune);
-  color: var(--encre);
+  color: #14211a;
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -219,6 +259,53 @@ body {
   text-wrap: balance;
 }
 
+/* ---------- Recherche & tri ---------- */
+
+.barre-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.champ-recherche {
+  flex: 1 1 220px;
+}
+
+.champ-tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+.champ-texte,
+.select-tri {
+  padding: 8px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.champ-texte {
+  width: 100%;
+}
+
+.champ-texte:focus-visible,
+.select-tri:focus-visible {
+  outline: 2px solid var(--vert);
+  outline-offset: 1px;
+}
+
+.select-tri--pleine {
+  width: 100%;
+}
+
 /* ---------- Filtres ---------- */
 
 .filtres {
@@ -278,6 +365,16 @@ body {
   gap: 16px;
 }
 
+.etat-vide-catalogue {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  color: var(--encre-douce);
+  text-align: center;
+}
+
 .carte {
   display: flex;
   flex-direction: column;
@@ -295,6 +392,7 @@ body {
 }
 
 .carte__visuel {
+  position: relative;
   display: grid;
   place-items: center;
   height: 124px;
@@ -308,6 +406,34 @@ body {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.72);
   font-size: 2.4rem;
+}
+
+.bouton-favori {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ligne);
+  border-radius: 50%;
+  background: var(--carte);
+  color: var(--encre-douce);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bouton-favori:hover {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.bouton-favori--actif {
+  border-color: var(--rouge);
+  background: var(--carte);
+  color: var(--rouge);
 }
 
 .carte__corps {
@@ -380,6 +506,15 @@ body {
   font-size: 1rem;
 }
 
+.bouton--petit {
+  padding: 6px 11px;
+  font-size: 0.84rem;
+}
+
+.bouton--pleine {
+  width: 100%;
+}
+
 /* Bouton « Ajouter » : un + devant le texte */
 .bouton--ajout::before {
   content: "+";
@@ -402,6 +537,9 @@ body {
 .bouton:focus-visible,
 .filtre:focus-visible,
 .lien:focus-visible,
+.bouton-favori:focus-visible,
+.bouton-qte:focus-visible,
+.bouton-haut:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {
   outline: 3px solid var(--encre);
@@ -503,6 +641,41 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.ligne__quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.bouton-qte {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bouton-qte:hover {
+  border-color: var(--vert);
+}
+
+.ligne__qte-valeur {
+  min-width: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .ligne__droite {
   display: flex;
   flex-direction: column;
@@ -528,14 +701,79 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Code promo & récapitulatif panier ---------- */
+
+.zone-promo {
+  margin-top: 12px;
+}
+
+.label-petit {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: var(--encre-douce);
+}
+
+.ligne-promo {
+  display: flex;
+  gap: 8px;
+}
+
+.champ-texte--compact {
+  padding: 6px 10px;
+  font-size: 0.88rem;
+}
+
+.ligne-promo .bouton--contour {
+  width: auto;
+  white-space: nowrap;
+}
+
+.message-promo {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+}
+
+.message-promo--succes {
+  color: var(--vert);
+  font-weight: 600;
+}
+
+.message-promo--erreur {
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+.panier__recap {
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--vert-pale);
+}
+
+.panier__ligne-resume {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--encre-douce);
+  font-variant-numeric: tabular-nums;
+}
+
+.panier__remise {
+  margin-top: 4px;
+  color: var(--vert);
+  font-weight: 600;
+}
+
 .panier__total {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin: 16px 0 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--vert-pale);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ligne);
   font-size: 1.05rem;
 }
 
@@ -544,6 +782,96 @@ body {
   font-size: 1.4rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+.panier__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.panier__actions .bouton--contour {
+  width: 100%;
+}
+
+/* ---------- Formulaire & confirmation de commande ---------- */
+
+.formulaire-commande {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ligne);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formulaire-commande__titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.champ-groupe label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.invalide {
+  border-color: var(--rouge);
+}
+
+.erreur-champ {
+  font-size: 0.78rem;
+  color: var(--rouge);
+}
+
+.confirmation-commande {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--vert);
+  border-radius: 10px;
+  background: var(--vert-pale);
+  font-size: 0.9rem;
+}
+
+.confirmation-commande p {
+  margin: 6px 0 0;
+}
+
+.confirmation-commande--erreur {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ---------- Bouton retour en haut ---------- */
+
+.bouton-haut {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  padding: 9px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20, 33, 26, 0.14);
+}
+
+.bouton-haut:hover {
+  border-color: var(--vert);
+  background: var(--vert-pale);
 }
 
 /* ---------- Pied de page ---------- */
@@ -582,6 +910,14 @@ body {
 
   .hero__motif {
     height: 84px;
+  }
+
+  .entete__actions {
+    gap: 6px;
+  }
+
+  .panier__actions {
+    grid-template-columns: 1fr;
   }
 }
 
