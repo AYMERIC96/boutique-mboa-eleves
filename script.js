@@ -104,7 +104,7 @@ function afficherProduits() {
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
   const ligne = panier.find(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
   if (ligne) {
@@ -128,6 +128,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+   afficherPanier;
 }
 
 // Calcule le total à payer
@@ -147,7 +148,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre += ligne.quantite ;
   });
 
   return nombre;
@@ -227,7 +228,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
