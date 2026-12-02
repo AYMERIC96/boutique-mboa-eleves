@@ -30,6 +30,8 @@ const nomsCategories = {
 let panier = [];                // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let ordreTri = "defaut";        // ordre de tri par prix
+let texteRecherche = "";        // texte saisi dans la barre de recherche
+
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -41,6 +43,8 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTri = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("champ-recherche");
+
 
 // ---------- 4. Les fonctions ----------
 
@@ -81,6 +85,12 @@ function afficherProduits() {
       return produit.categorie === categorieActive;
     });
   }
+  if (texteRecherche.trim() !== "") {
+    const terme = texteRecherche.trim().toLowerCase();
+    liste = liste.filter(function (produit) {
+      return produit.nom.toLowerCase().includes(terme);
+    });
+  }
 
   // Appliquer le tri sur une copie pour préserver l'ordre par défaut
   if (ordreTri === "croissant") {
@@ -110,6 +120,9 @@ function afficherProduits() {
         </div>
       </article>`;
   });
+  if (liste.length === 0) {
+    html = `<p style="grid-column: 1 / -1; text-align: center; padding: 24px; color: #556058;">Aucun produit ne correspond à votre recherche.</p>`;
+  }
 
   grilleProduits.innerHTML = html;
 }
@@ -260,6 +273,12 @@ listePanier.addEventListener("click", function (evenement) {
   }
 
   retirerDuPanier(Number(bouton.dataset.retirer));
+});
+
+// Recherche en temps réel par nom de produit
+champRecherche.addEventListener("input", function () {
+  texteRecherche = champRecherche.value;
+  afficherProduits();
 });
 
 // Clic sur « Vider le panier »
