@@ -31,6 +31,7 @@ const nomsCategories = {
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let rechercheActive = "";
+let triActif = "defaut";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -42,6 +43,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
+const selectTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -96,6 +98,16 @@ function afficherProduits() {
 
     liste = liste.filter(function (produit) {
       return normaliserTexte(produit.nom).includes(recherche);
+    });
+  }
+
+  if (triActif === "croissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "decroissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
 
@@ -247,6 +259,11 @@ zoneFiltres.addEventListener("click", function (evenement) {
 
 champRecherche.addEventListener("input", function () {
   rechercheActive = champRecherche.value;
+  afficherProduits();
+});
+
+selectTri.addEventListener("change", function () {
+  triActif = selectTri.value;
   afficherProduits();
 });
 

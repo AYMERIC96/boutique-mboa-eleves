@@ -60,6 +60,15 @@
         >
       </div>
 
+      <div class="tri">
+        <label class="tri__libelle" for="tri-prix">Trier par prix</label>
+        <select class="tri__select" id="tri-prix">
+          <option value="defaut">Ordre du catalogue</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </div>
+
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>

@@ -247,6 +247,36 @@ body {
   outline-offset: 2px;
 }
 
+
+.tri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tri__libelle {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.tri__select {
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tri__select:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
 .catalogue__vide {
   grid-column: 1 / -1;
   margin: 0;
