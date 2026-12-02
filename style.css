@@ -548,6 +548,26 @@ body {
   white-space: nowrap;
 }
 
+.ligne__quantite {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ligne__quantite-bouton {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+
 .lien {
   padding: 0;
   border: 0;

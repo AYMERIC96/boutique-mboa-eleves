@@ -27,8 +27,9 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = chargerPanier(); // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+const CLE_PANIER = "boutique-mboa-panier";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -54,6 +55,44 @@ function trouverProduit(id) {
   return produits.find(function (produit) {
     return produit.id === id;
   });
+}
+
+function chargerPanier() {
+  try {
+    const sauvegarde = JSON.parse(localStorage.getItem(CLE_PANIER));
+    if (!Array.isArray(sauvegarde)) {
+      return [];
+    }
+
+    return sauvegarde.filter(function (ligne) {
+      return trouverProduit(ligne.id) && Number.isInteger(ligne.quantite) && ligne.quantite > 0;
+    });
+  } catch (error) {
+    return [];
+  }
+}
+
+function sauvegarderPanier() {
+  localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+}
+
+function modifierQuantite(id, variation) {
+  const ligne = panier.find(function (l) {
+    return l.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  ligne.quantite = ligne.quantite + variation;
+  if (ligne.quantite <= 0) {
+    panier = panier.filter(function (l) {
+      return l.id !== id;
+    });
+  }
+
+  afficherPanier();
 }
 
 // Écrit le nombre de produits à côté de chaque filtre
@@ -189,6 +228,11 @@ function afficherPanier() {
         </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
+          <div class="ligne__quantite">
+            <button class="ligne__quantite-bouton" type="button" data-diminuer="${produit.id}" aria-label="Diminuer la quantité de ${produit.nom}">-</button>
+            <span>${ligne.quantite}</span>
+            <button class="ligne__quantite-bouton" type="button" data-augmenter="${produit.id}" aria-label="Augmenter la quantité de ${produit.nom}">+</button>
+          </div>
           <button class="lien" type="button" data-retirer="${produit.id}">Retirer</button>
         </div>
       </li>`;
@@ -199,6 +243,7 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+  sauvegarderPanier();
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
@@ -258,6 +303,18 @@ grilleProduits.addEventListener("click", function (evenement) {
 
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
+  const boutonMoins = evenement.target.closest("[data-diminuer]");
+  if (boutonMoins) {
+    modifierQuantite(Number(boutonMoins.dataset.diminuer), -1);
+    return;
+  }
+
+  const boutonPlus = evenement.target.closest("[data-augmenter]");
+  if (boutonPlus) {
+    modifierQuantite(Number(boutonPlus.dataset.augmenter), 1);
+    return;
+  }
+
   const bouton = evenement.target.closest("[data-retirer]");
   if (!bouton) {
     return;
