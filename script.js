@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let ordreTri = "defaut"; // le tri choisi : defaut, croissant ou decroissant
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -79,7 +80,13 @@ function afficherProduits() {
       return produit.categorie === categorieActive;
     });
   }
-
+  // On trie une copie, pour ne pas modifier la liste d'origine
+  liste = liste.slice();
+  if (ordreTri === "croissant") {
+      liste.sort(function (a, b) { return a.prix - b.prix; });
+  } else if (ordreTri === "decroissant") {
+      liste.sort(function (a, b) { return b.prix - a.prix; });
+  }
   let html = "";
   liste.forEach(function (produit) {
     html += `
@@ -243,6 +250,12 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Changement du tri
+document.getElementById("tri-prix").addEventListener("change", function (evenement) {
+  ordreTri = evenement.target.value;
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
