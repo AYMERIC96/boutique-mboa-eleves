@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let triPrix = "catalogue";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -39,6 +40,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const selecteurTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -70,13 +72,21 @@ function afficherCompteursFiltres() {
   });
 }
 
-// Affiche les cartes produits (en tenant compte du filtre actif)
+// Affiche les cartes produits selon le filtre et le tri actifs
 function afficherProduits() {
   let liste = produits;
 
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  if (triPrix !== "catalogue") {
+    const sens = triPrix === "croissant" ? 1 : -1;
+    // Une copie préserve l’ordre initial proposé par le catalogue.
+    liste = liste.slice().sort(function (premier, second) {
+      return sens * (premier.prix - second.prix);
     });
   }
 
@@ -201,7 +211,7 @@ function confirmerAjout(bouton) {
   }, 1000);
 }
 
-// ---------- 5. Les clics de l'utilisateur ----------
+// ---------- 5. Les interactions de l'utilisateur ----------
 
 // Clic sur un filtre de catégorie
 zoneFiltres.addEventListener("click", function (evenement) {
@@ -218,6 +228,11 @@ zoneFiltres.addEventListener("click", function (evenement) {
     b.setAttribute("aria-pressed", b === bouton);
   });
 
+  afficherProduits();
+});
+
+selecteurTri.addEventListener("change", function () {
+  triPrix = selecteurTri.value;
   afficherProduits();
 });
 
