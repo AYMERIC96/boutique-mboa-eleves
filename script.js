@@ -144,16 +144,18 @@ function calculerTotal() {
   return total;
 }
 
+
 // Compte le nombre d'articles dans le panier
 function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre += ligne.quantite;
   });
 
   return nombre;
 }
+
 
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
