@@ -29,7 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
-
+let triActif = "defaut";
 // ---------- 3. Les éléments de la page ----------
 
 const grilleProduits = document.getElementById("grille-produits");
@@ -39,6 +39,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const selectTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -75,6 +76,16 @@ function afficherProduits() {
   let liste = produits;
 
   if (categorieActive !== "toutes") {
+    // Tri par prix
+  if (triActif === "croissant") {
+    liste = [...liste].sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "decroissant") {
+    liste = [...liste].sort(function (a, b) {
+      return b.prix - a.prix;
+    });
+  }
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
     });
@@ -244,6 +255,11 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+// Changement du tri
+selectTri.addEventListener("change", function () {
+  triActif = selectTri.value;
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
