@@ -41,6 +41,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTri = document.getElementById("tri");
+const boutonSombre = document.getElementById("bouton-sombre");
 
 // ---------- 4. Les fonctions ----------
 
@@ -256,6 +257,12 @@ listePanier.addEventListener("click", function (evenement) {
   }
 
   retirerDuPanier(Number(bouton.dataset.retirer));
+});
+
+// Clic sur le bouton 🌙 : bascule la classe "sombre" sur la page
+boutonSombre.addEventListener("click", function () {
+  const sombre = document.body.classList.toggle("sombre");
+  boutonSombre.setAttribute("aria-pressed", sombre);
 });
 
 // Clic sur « Vider le panier »
