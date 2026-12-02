@@ -603,3 +603,10 @@ body {
     animation: none;
   }
 }
+/* ---------- Tri des produits ---------- */
+.tri {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
