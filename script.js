@@ -27,8 +27,9 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = [];                // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let ordreTri = "defaut";        // ordre de tri par prix
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -39,6 +40,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const selectTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -70,13 +72,24 @@ function afficherCompteursFiltres() {
   });
 }
 
-// Affiche les cartes produits (en tenant compte du filtre actif)
+// Affiche les cartes produits (en tenant compte du filtre actif et du tri)
 function afficherProduits() {
-  let liste = produits;
+  let liste = [...produits];
 
   if (categorieActive !== "toutes") {
-    liste = produits.filter(function (produit) {
+    liste = liste.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  // Appliquer le tri sur une copie pour préserver l'ordre par défaut
+  if (ordreTri === "croissant") {
+    liste.sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (ordreTri === "decroissant") {
+    liste.sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
 
@@ -125,7 +138,6 @@ function retirerDuPanier(id) {
   afficherPanier();
 }
 
-
 // Vide tout le panier
 function viderPanier() {
   panier = [];
@@ -144,7 +156,6 @@ function calculerTotal() {
   return total;
 }
 
-
 // Compte le nombre d'articles dans le panier
 function compterArticles() {
   let nombre = 0;
@@ -155,7 +166,6 @@ function compterArticles() {
 
   return nombre;
 }
-
 
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
@@ -204,7 +214,7 @@ function confirmerAjout(bouton) {
   }, 1000);
 }
 
-// ---------- 5. Les clics de l'utilisateur ----------
+// ---------- 5. Les clics et interactions de l'utilisateur ----------
 
 // Clic sur un filtre de catégorie
 zoneFiltres.addEventListener("click", function (evenement) {
@@ -224,6 +234,11 @@ zoneFiltres.addEventListener("click", function (evenement) {
   afficherProduits();
 });
 
+// Changement de l'ordre de tri par prix
+selectTri.addEventListener("change", function () {
+  ordreTri = selectTri.value;
+  afficherProduits();
+});
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
@@ -236,7 +251,6 @@ grilleProduits.addEventListener("click", function (evenement) {
   animerCompteur();
   confirmerAjout(bouton);
 });
-
 
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
