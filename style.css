@@ -616,3 +616,28 @@ body {
   border-radius: 8px;
   font: inherit;
 }
+/* Barre de recherche */
+.recherche {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.recherche:focus {
+  outline: 2px solid var(--vert);
+  outline-offset: 1px;
+}
+
+/* Message quand aucun produit ne correspond */
+.aucun-resultat {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  color: var(--encre-douce);
+}
