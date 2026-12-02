@@ -48,6 +48,18 @@ body {
   line-height: 1.5;
 }
 
+body.theme-sombre {
+  color-scheme: dark;
+  --fond: #17211b;
+  --carte: #202d24;
+  --encre: #f2f5f1;
+  --encre-douce: #b6c3b9;
+  --vert: #16854d;
+  --vert-fonce: #0f6036;
+  --vert-pale: #253e2e;
+  --ligne: #38483d;
+}
+
 /* ---------- En-tête (reste visible quand on défile) ---------- */
 
 .entete {
@@ -120,6 +132,21 @@ body {
 }
 
 .entete__panier:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.entete__theme {
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entete__theme:hover {
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -437,7 +464,8 @@ body {
 .filtre:focus-visible,
 .lien:focus-visible,
 .entete__panier:focus-visible,
-.entete__marque:focus-visible {
+.entete__marque:focus-visible,
+.entete__theme:focus-visible {
   outline: 3px solid var(--encre);
   outline-offset: 2px;
 }
@@ -608,6 +636,14 @@ body {
 }
 
 @media (max-width: 640px) {
+  .entete__contenu {
+    flex-wrap: wrap;
+  }
+
+  .entete__theme {
+    padding: 7px 10px;
+  }
+
   .hero__contenu {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;

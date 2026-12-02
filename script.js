@@ -40,6 +40,7 @@ const panierVide = document.getElementById("panier-vide");
 const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
+const boutonTheme = document.getElementById("bouton-theme");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
 const selectTri = document.getElementById("tri-produits");
@@ -286,6 +287,12 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+boutonTheme.addEventListener("click", function () {
+  const sombre = document.body.classList.toggle("theme-sombre");
+  boutonTheme.setAttribute("aria-pressed", sombre);
+  boutonTheme.textContent = sombre ? "Mode clair" : "Mode sombre";
+});
 
 // ---------- 6. Démarrage ----------
 
