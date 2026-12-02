@@ -50,9 +50,10 @@ function formaterPrix(montant) {
 // Retrouve un produit à partir de son numéro
 function trouverProduit(id) {
   return produits.find(function (produit) {
-    return produit.id === id;
+    return String(produit.id) === String(id);
   });
 }
+
 
 // Écrit le nombre de produits à côté de chaque filtre
 function afficherCompteursFiltres() {
@@ -137,7 +138,7 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
