@@ -497,10 +497,19 @@ body {
 }
 
 .ligne__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin: 2px 0 0;
   font-size: 0.85rem;
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
+}
+
+.ligne__quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .ligne__droite {
@@ -644,4 +653,21 @@ body {
 .recherche input {
   width: 100%;
   padding: 10px 12px;
+}
+
+.bouton-quantite {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: 50%;
+  background: var(--carte);
+  color: var(--vert);
+  font: 700 1.1rem/1 var(--police);
+  cursor: pointer;
+}
+
+.bouton-quantite:hover {
+  border-color: var(--vert);
+  background: var(--vert-pale);
 }

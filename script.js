@@ -188,7 +188,14 @@ function afficherPanier() {
         <div class="ligne__vignette" aria-hidden="true" style="background: ${produit.couleur}">${produit.icone}</div>
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
-          <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
+          <p class="ligne__detail">
+            <span>${formaterPrix(produit.prix)} l’unité</span>
+            <span class="ligne__quantite">
+              <button type="button" class="bouton-quantite" data-diminuer="${produit.id}" aria-label="Diminuer la quantité">−</button>
+              <strong>${ligne.quantite}</strong>
+              <button type="button" class="bouton-quantite" data-augmenter="${produit.id}" aria-label="Augmenter la quantité">+</button>
+            </span>
+          </p>
         </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
@@ -222,6 +229,25 @@ function confirmerAjout(bouton) {
     bouton.classList.remove("bouton--ajoute");
     texte.textContent = "Ajouter";
   }, 1000);
+}
+
+// Fonction pour augmenter ou diminuer une quantité dans le panier
+function modifierQuantite(id, variation) {
+  const ligne = panier.find(function (l) {
+    return l.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  ligne.quantite = ligne.quantite + variation;
+
+  if (ligne.quantite <= 0) {
+    retirerDuPanier(id);
+  } else {
+    afficherPanier();
+  }
 }
 
 // ---------- 5. Les clics de l'utilisateur ----------
@@ -264,6 +290,18 @@ listePanier.addEventListener("click", function (evenement) {
   }
 
   retirerDuPanier(Number(bouton.dataset.retirer));
+});
+
+// Connecte les boutons moins et plus aux modifications de quantité.
+listePanier.addEventListener("click", function (evenement) {
+  const boutonMoins = evenement.target.closest("[data-diminuer]");
+  const boutonPlus = evenement.target.closest("[data-augmenter]");
+
+  if (boutonMoins) {
+    modifierQuantite(Number(boutonMoins.dataset.diminuer), -1);
+  } else if (boutonPlus) {
+    modifierQuantite(Number(boutonPlus.dataset.augmenter), 1);
+  }
 });
 
 // Clic sur « Vider le panier »
