@@ -27,11 +27,13 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 let ordreTri = "defaut";
+let termeRecherche = "";
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 
 // ---------- 3. Les éléments de la page ----------
 const selectTri = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche-produit");
 const grilleProduits = document.getElementById("grille-produits");
 const listePanier = document.getElementById("liste-panier");
 const panierVide = document.getElementById("panier-vide");
@@ -77,6 +79,12 @@ function afficherProduits() {
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+  if (termeRecherche.trim() !== "") {
+    const rechercheMin = termeRecherche.trim().toLowerCase();
+    liste = liste.filter(function (produit) {
+      return produit.nom.toLowerCase().includes(rechercheMin);
     });
   }
   if (ordreTri === "croissant") {
@@ -225,6 +233,10 @@ zoneFiltres.addEventListener("click", function (evenement) {
 });
 selectTri.addEventListener("change", function () {
   ordreTri = selectTri.value;
+  afficherProduits();
+});
+champRecherche.addEventListener("input", function () {
+  termeRecherche = champRecherche.value;
   afficherProduits();
 });
 // Clic sur « Ajouter »
