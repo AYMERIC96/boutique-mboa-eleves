@@ -525,6 +525,38 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.ligne__quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quantite__bouton {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantite__bouton:hover {
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+.quantite__bouton:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
 .ligne__droite {
   display: flex;
   flex-direction: column;
