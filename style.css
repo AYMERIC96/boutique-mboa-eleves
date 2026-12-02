@@ -270,6 +270,26 @@ body {
   color: #ffffff;
 }
 
+.outils-catalogue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: -8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+.outils-catalogue select {
+  min-height: 38px;
+  padding: 7px 34px 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
 /* ---------- Grille de produits ---------- */
 
 .grille {
