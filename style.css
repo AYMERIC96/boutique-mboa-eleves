@@ -219,6 +219,40 @@ body {
   text-wrap: balance;
 }
 
+/* ---------- Recherche ---------- */
+
+.recherche {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.recherche__etiquette {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.recherche__champ {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.recherche__champ:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.grille__vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--encre-douce);
+}
+
 /* ---------- Filtres ---------- */
 
 .filtres {
