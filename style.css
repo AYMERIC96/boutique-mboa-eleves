@@ -645,4 +645,27 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Thème sombre ---------- */
+
+body.theme-sombre {
+  --fond: #171717;
+  --carte: #242424;
+  --encre: #f5f5f5;
+  --encre-douce: #bbbbbb;
+  --vert-pale: #26392d;
+  --ligne: #454545;
+  color-scheme: dark;
+}
+
+.bouton--theme {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bouton--theme:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
 /*<<SIDJE VIANI Horlan matricule : 25G01207 >>*/

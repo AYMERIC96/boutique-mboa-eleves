@@ -42,6 +42,7 @@ const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
 const triPrix = document.getElementById("tri-prix");
+const boutonTheme = document.getElementById("bouton-theme");
 
 // ---------- 4. Les fonctions ----------
 
@@ -240,6 +241,14 @@ function confirmerAjout(bouton) {
   }, 1000);
 }
 
+// Fonction pour appliquer le thème sombre ou clair
+function appliquerTheme(sombre) {
+  document.body.classList.toggle("theme-sombre", sombre);
+  boutonTheme.setAttribute("aria-pressed", String(sombre));
+  boutonTheme.textContent = sombre ? "☀️ Clair" : "🌙 Sombre";
+  localStorage.setItem("boutique-mboa-theme", sombre ? "sombre" : "clair");
+}
+
 // ---------- 5. Les clics de l'utilisateur ----------
 
 // Clic sur un filtre de catégorie
@@ -299,6 +308,14 @@ champRecherche.addEventListener("input", function () {
 triPrix.addEventListener("change", function () {
   afficherProduits();
 });
+
+// Clic sur le bouton de thème
+boutonTheme.addEventListener("click", function () {
+  appliquerTheme(!document.body.classList.contains("theme-sombre"));
+});
+
+// Applique le thème au démarrage
+appliquerTheme(localStorage.getItem("boutique-mboa-theme") === "sombre");
 
 // ---------- 6. Démarrage ----------
 
