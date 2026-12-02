@@ -139,16 +139,16 @@ function ajouterAuPanier(id) {
     panier.push({ id: id, quantite: 1 });
   }
 
-  afficherPanier();
+  mettreAJourPanier();
 }
 
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
-  afficherPanier();
+  mettreAJourPanier();
 }
 
 // Vide tout le panier
@@ -173,11 +173,68 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre += ligne.quantite;
   });
 
   return nombre;
 }
+
+// Charge uniquement des lignes valides du stockage local.
+function chargerPanier() {
+  const contenu = localStorage.getItem(CLE_PANIER);
+  if (!contenu) {
+    return [];
+  }
+
+  let lignes;
+  try {
+    lignes = JSON.parse(contenu);
+  } catch (erreur) {
+    console.error("Le panier sauvegardé est illisible et a été ignoré.", erreur);
+    return [];
+  }
+
+  if (!Array.isArray(lignes)) {
+    console.error("Le panier sauvegardé n'est pas une liste et a été ignoré.");
+    return [];
+  }
+
+  return lignes.filter(function (ligne) {
+    return ligne &&
+      Number.isInteger(ligne.id) &&
+      trouverProduit(ligne.id) &&
+      Number.isInteger(ligne.quantite) &&
+      ligne.quantite > 0;
+  });
+}
+
+function sauvegarderPanier() {
+  localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+}
+
+function mettreAJourPanier() {
+  sauvegarderPanier();
+  afficherPanier();
+}
+
+function modifierQuantite(id, variation) {
+  const ligne = panier.find(function (l) {
+    return l.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  ligne.quantite += variation;
+  if (ligne.quantite <= 0) {
+    retirerDuPanier(id);
+    return;
+  }
+
+  mettreAJourPanier();
+}
+
 
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
@@ -191,7 +248,12 @@ function afficherPanier() {
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
           <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
-        </div>
+         <div class="ligne__quantite">
+            <button class="bouton-quantite" type="button" data-variation="-1" data-quantite="${produit.id}" aria-label="Retirer une unité de ${produit.nom}">−</button>
+            <span>${ligne.quantite}</span>
+            <button class="bouton-quantite" type="button" data-variation="1" data-quantite="${produit.id}" aria-label="Ajouter une unité de ${produit.nom}">+</button>
+          </div>      
+          </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
           <button class="lien" type="button" data-retirer="${produit.id}">Retirer</button>
