@@ -247,6 +247,14 @@ boutonVider.addEventListener("click", viderPanier);
 
 // ---------- 6. Démarrage ----------
 
-afficherCompteursFiltres();
-afficherProduits();
-afficherPanier();
+function initialiserBoutique() {
+  afficherCompteursFiltres();
+  afficherProduits();
+  afficherPanier();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiserBoutique);
+} else {
+  initialiserBoutique();
+}
