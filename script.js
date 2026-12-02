@@ -224,7 +224,12 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+    sauvegarderPanier();
+      totalPanier.textContent = formaterPrix(calculerTotal());
+  compteurPanier.textContent = compterArticles();
+  sauvegarderPanier();   // ← NOUVEAU
 }
+
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
 function animerCompteur() {
@@ -307,4 +312,5 @@ champRecherche.addEventListener("input", function () {
 
 afficherCompteursFiltres();
 afficherProduits();
+chargerPanier();        // ← NOUVEAU
 afficherPanier();
