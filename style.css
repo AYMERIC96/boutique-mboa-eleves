@@ -48,6 +48,17 @@ body {
   line-height: 1.5;
 }
 
+body.theme-sombre {
+  color-scheme: dark;
+
+  --fond: #17231c;
+  --carte: #223128;
+  --encre: #f2f5f1;
+  --encre-douce: #bdc9c0;
+  --vert-pale: #2a4635;
+  --ligne: #3b4e41;
+}
+
 /* ---------- En-tête (reste visible quand on défile) ---------- */
 
 .entete {
@@ -117,6 +128,29 @@ body {
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
+}
+
+.entete__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entete__mode:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.entete__mode-icone {
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .entete__panier:hover {
@@ -464,6 +498,7 @@ body {
 .bouton:focus-visible,
 .filtre:focus-visible,
 .lien:focus-visible,
+.entete__mode:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {
   outline: 3px solid var(--encre);
@@ -644,6 +679,30 @@ body {
 
   .hero__motif {
     height: 84px;
+  }
+}
+
+@media (max-width: 420px) {
+  .entete__contenu {
+    gap: 6px;
+  }
+
+  .entete__titre {
+    font-size: 1rem;
+  }
+
+  .entete__mode {
+    padding: 7px 9px;
+  }
+
+  .entete__mode > span:last-child {
+    display: none;
+  }
+
+  .entete__panier {
+    gap: 6px;
+    padding: 6px;
+    font-size: 0.85rem;
   }
 }
 

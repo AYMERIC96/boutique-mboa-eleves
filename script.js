@@ -38,6 +38,8 @@ const panierVide = document.getElementById("panier-vide");
 const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
+const boutonMode = document.getElementById("bouton-mode");
+const libelleMode = document.getElementById("libelle-mode");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
 const choixTri = document.getElementById("tri-prix");
@@ -273,6 +275,14 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Bascule entre le thème clair et le thème sombre
+boutonMode.addEventListener("click", function () {
+  const modeSombreActif = document.body.classList.toggle("theme-sombre");
+  boutonMode.setAttribute("aria-pressed", modeSombreActif);
+  libelleMode.textContent = modeSombreActif ? "Mode clair" : "Mode sombre";
+  boutonMode.setAttribute("aria-label", modeSombreActif ? "Activer le mode clair" : "Activer le mode sombre");
+});
 
 // ---------- 6. Démarrage ----------
 
