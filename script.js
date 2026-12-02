@@ -116,14 +116,6 @@ function ajouterAuPanier(id) {
   afficherPanier();
 }
 
-// // Retire complètement un produit du panier
-// function retirerDuPanier(id) {
-//   panier = panier.filter(function (l) {
-//     return l.id === id;
-//   });
-
-//   afficherPanier();
-// }
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
@@ -230,6 +222,7 @@ zoneFiltres.addEventListener("click", function (evenement) {
   afficherProduits();
 });
 
+
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
   const bouton = evenement.target.closest("[data-id]");
@@ -237,10 +230,11 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
+
 
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
