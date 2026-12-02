@@ -79,7 +79,16 @@ function afficherProduits() {
       return produit.categorie === categorieActive;
     });
   }
-
+// Trie les produits selon le choix de l'utilisateur
+  if (selectTri.value === "croissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (selectTri.value === "decroissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return b.prix - a.prix;
+    });
+  }
   let html = "";
   liste.forEach(function (produit) {
     html += `
@@ -245,7 +254,8 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
-
+// Changement du tri par prix
+selectTri.addEventListener("change", afficherProduits);
 // ---------- 6. Démarrage ----------
 
 afficherCompteursFiltres();
