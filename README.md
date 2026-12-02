@@ -195,3 +195,4 @@ Ne fusionne pas ta Pull Request et ne la ferme pas : le professeur la relit. S'i
 | `Permission denied` ou `403` au moment du push | Tu as cloné le dépôt du professeur au lieu de ton fork. Reclone avec ton pseudo. |
 | `Author identity unknown` | Configure ton identité : `git config --global user.name "Prénom Nom"` et `git config --global user.email "email@exemple.com"`. |
 | Aucun bouton « Compare & pull request » | Ta branche n'a pas été envoyée avec `git push`. |
+<<SIDJE VIANI Horlan matricule : 25G01207 >>
