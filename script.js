@@ -48,6 +48,11 @@ function formaterPrix(montant) {
 }
 
 // Retrouve un produit à partir de son numéro
+function trouverProduits(id) {
+  return produits.find(function (produit) {
+    return produit.id === id;
+  });
+}
 function trouverProduit(id) {
   return produits.find(function (produit) {
     return produit.id === id;
@@ -128,6 +133,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
@@ -158,7 +164,10 @@ function afficherPanier() {
   let html = "";
 
   panier.forEach(function (ligne) {
+    console.log(ligne.id);
     const produit = trouverProduit(ligne.id);
+    console.log("voici ca");
+    console.log(produit)
     html += `
       <li class="ligne">
         <div class="ligne__vignette" aria-hidden="true" style="background: ${produit.couleur}">${produit.icone}</div>
@@ -227,9 +236,10 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
+  console.log("isworking")
 });
 
 // Clic sur « Retirer »
