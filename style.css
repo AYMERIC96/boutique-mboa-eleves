@@ -48,6 +48,16 @@ body {
   line-height: 1.5;
 }
 
+body.theme-sombre {
+  color-scheme: dark;
+  --fond: #17221b;
+  --carte: #202f26;
+  --encre: #f2f5f1;
+  --encre-douce: #b7c5bb;
+  --vert-pale: #254534;
+  --ligne: #3b4a40;
+}
+
 /* ---------- En-tête (reste visible quand on défile) ---------- */
 
 .entete {
@@ -117,6 +127,27 @@ body {
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
+}
+
+.entete__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.entete__theme {
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entete__theme:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .entete__panier:hover {
@@ -424,6 +455,7 @@ body {
 .bouton:focus-visible,
 .filtre:focus-visible,
 .lien:focus-visible,
+.entete__theme:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {
   outline: 3px solid var(--encre);

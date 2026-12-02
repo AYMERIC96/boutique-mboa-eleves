@@ -40,6 +40,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
+const boutonTheme = document.getElementById("bouton-theme");
 
 // ---------- 4. Les fonctions ----------
 
@@ -293,6 +294,13 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Bascule entre le thème clair et le thème sombre
+boutonTheme.addEventListener("click", function () {
+  const modeSombreActif = document.body.classList.toggle("theme-sombre");
+  boutonTheme.setAttribute("aria-pressed", modeSombreActif);
+  boutonTheme.textContent = modeSombreActif ? "Mode clair" : "Mode sombre";
+});
 
 // ---------- 6. Démarrage ----------
 
