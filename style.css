@@ -603,3 +603,19 @@ body {
     animation: none;
   }
 }
+
+.tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.tri select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+}
