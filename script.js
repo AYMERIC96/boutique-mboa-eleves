@@ -29,8 +29,9 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
-
 let triActif = "aucun";        // le tri choisi : "aucun", "croissant" ou "decroissant"
+let texteRecherche = "";       // le texte tapé dans la barre de recherche
+
 // ---------- 3. Les éléments de la page ----------
 
 const grilleProduits = document.getElementById("grille-produits");
@@ -41,6 +42,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const menuTri = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche");
 
 // ---------- 4. Les fonctions ----------
 
@@ -82,7 +84,13 @@ function afficherProduits() {
     });
   }
 
-  
+  // Garde seulement les produits dont le nom contient le texte recherché
+  if (texteRecherche !== "") {
+    liste = liste.filter(function (produit) {
+      return produit.nom.toLowerCase().includes(texteRecherche);
+    });
+  }
+
   // Trie une copie de la liste selon le prix
   if (triActif === "croissant") {
     liste = liste.slice().sort(function (a, b) {
@@ -111,6 +119,11 @@ function afficherProduits() {
         </div>
       </article>`;
   });
+
+  // Message si aucun produit ne correspond
+  if (liste.length === 0) {
+    html = `<p class="aucun-resultat">Aucun produit ne correspond à votre recherche.</p>`;
+  }
 
   grilleProduits.innerHTML = html;
 }
@@ -241,6 +254,11 @@ menuTri.addEventListener("change", function () {
   afficherProduits();
 });
 
+// Saisie dans la barre de recherche (filtre en direct, à chaque lettre)
+champRecherche.addEventListener("input", function () {
+  texteRecherche = champRecherche.value.trim().toLowerCase();
+  afficherProduits();
+});
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
