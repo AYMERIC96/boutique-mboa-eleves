@@ -290,6 +290,17 @@ body {
   font: inherit;
 }
 
+.outils-catalogue input {
+  min-height: 38px;
+  width: min(220px, 100%);
+  padding: 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
 /* ---------- Grille de produits ---------- */
 
 .grille {

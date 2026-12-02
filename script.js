@@ -40,6 +40,7 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTriPrix = document.getElementById("tri-prix");
+const champRecherche = document.getElementById("recherche-produits");
 
 // ---------- 4. Les fonctions ----------
 
@@ -74,10 +75,17 @@ function afficherCompteursFiltres() {
 // Affiche les cartes produits (en tenant compte du filtre actif)
 function afficherProduits() {
   let liste = produits;
+  const recherche = champRecherche.value.trim().toLowerCase();
 
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  if (recherche) {
+    liste = liste.filter(function (produit) {
+      return produit.nom.toLowerCase().includes(recherche);
     });
   }
 
@@ -234,6 +242,7 @@ zoneFiltres.addEventListener("click", function (evenement) {
 });
 
 selectTriPrix.addEventListener("change", afficherProduits);
+champRecherche.addEventListener("input", afficherProduits);
 
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
