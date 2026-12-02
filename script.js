@@ -28,6 +28,7 @@ const nomsCategories = {
 // ---------- 2. L'état de la boutique ----------
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let recherche = "";
 let categorieActive = "toutes"; // le filtre choisi
 
 // ---------- 3. Les éléments de la page ----------
@@ -80,7 +81,8 @@ function afficherProduits() {
     });
   }
 
-  let html = "";
+  liste = liste.filter(p => p.nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(recherche));
+  let html = liste.length ? "" : "<p>Aucun produit trouvé.</p>";
   liste.forEach(function (produit) {
     html += `
       <article class="carte">
@@ -245,6 +247,17 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+const champRecherche = document.createElement("input");
+champRecherche.type = "search";
+champRecherche.placeholder = "Rechercher un produit";
+champRecherche.setAttribute("aria-label", "Rechercher un produit");
+champRecherche.style.cssText = "width:100%;padding:12px;margin-bottom:12px;border:1px solid #526057;border-radius:8px";
+zoneFiltres.before(champRecherche);
+champRecherche.addEventListener("input", () => {
+  recherche = champRecherche.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
