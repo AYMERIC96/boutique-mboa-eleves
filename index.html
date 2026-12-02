@@ -53,6 +53,15 @@
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
       </div>
+      <!-- Tri des produits par prix -->
+<div class="tri">
+  <label for="tri-prix">Trier par :</label>
+  <select id="tri-prix">
+    <option value="defaut">Par défaut</option>
+    <option value="croissant">Prix croissant</option>
+    <option value="decroissant">Prix décroissant</option>
+  </select>
+</div>
 
       <div class="grille" id="grille-produits"></div>
     </section>
