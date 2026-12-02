@@ -1,3 +1,4 @@
+
 // ============================================================
 // Boutique Mboa : script principal
 // ============================================================
@@ -29,6 +30,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let rechercheActive = "";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -39,12 +41,21 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const champRecherche = document.getElementById("recherche-produits");
 
 // ---------- 4. Les fonctions ----------
 
 // Transforme 2500 en "2 500 FCFA"
 function formaterPrix(montant) {
   return montant.toLocaleString("fr-FR") + " FCFA";
+}
+
+function normaliserTexte(texte) {
+  return texte
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 // Retrouve un produit à partir de son numéro
@@ -78,6 +89,19 @@ function afficherProduits() {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
     });
+  }
+
+  if (rechercheActive.trim() !== "") {
+    const recherche = normaliserTexte(rechercheActive);
+
+    liste = liste.filter(function (produit) {
+      return normaliserTexte(produit.nom).includes(recherche);
+    });
+  }
+
+  if (liste.length === 0) {
+    grilleProduits.innerHTML = '<p class="catalogue__vide">Aucun produit ne correspond à votre recherche.</p>';
+    return;
   }
 
   let html = "";
@@ -218,6 +242,11 @@ zoneFiltres.addEventListener("click", function (evenement) {
     b.setAttribute("aria-pressed", b === bouton);
   });
 
+  afficherProduits();
+});
+
+champRecherche.addEventListener("input", function () {
+  rechercheActive = champRecherche.value;
   afficherProduits();
 });
 

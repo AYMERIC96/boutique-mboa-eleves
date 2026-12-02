@@ -1,3 +1,4 @@
+
 /* ==========================================================
    Boutique Mboa : feuille de style
 
@@ -217,6 +218,43 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   text-wrap: balance;
+}
+
+.recherche {
+  margin-bottom: 16px;
+}
+
+.recherche__libelle {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.recherche__champ {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.recherche__champ:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.catalogue__vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--ligne);
+  border-radius: var(--rayon);
+  color: var(--encre-douce);
+  text-align: center;
 }
 
 /* ---------- Filtres ---------- */

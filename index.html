@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -47,6 +48,17 @@
   <main class="page">
     <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
       <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
+
+      <div class="recherche">
+        <label class="recherche__libelle" for="recherche-produits">Rechercher un produit</label>
+        <input
+          class="recherche__champ"
+          id="recherche-produits"
+          type="search"
+          placeholder="Ex. : poivre, miel, karite..."
+          autocomplete="off"
+        >
+      </div>
 
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
