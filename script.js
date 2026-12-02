@@ -51,7 +51,9 @@ function formaterPrix(montant) {
 function trouverProduit(id) {
   return produits.find(function (produit) {
     return produit.id === id;
-  });
+    
+    
+  });console.log(produits);
 }
 
 // Écrit le nombre de produits à côté de chaque filtre
@@ -105,6 +107,8 @@ function afficherProduits() {
 function ajouterAuPanier(id) {
   const ligne = panier.find(function (l) {
     return l.id === id;
+    console.log(panier);
+    
   });
 
   if (ligne) {
@@ -159,6 +163,8 @@ function afficherPanier() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
+    console.log(trouverProduit(ligne.id));
+    
     html += `
       <li class="ligne">
         <div class="ligne__vignette" aria-hidden="true" style="background: ${produit.couleur}">${produit.icone}</div>
