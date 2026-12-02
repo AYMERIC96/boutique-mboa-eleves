@@ -28,6 +28,19 @@
   --police: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+
+  --fond: #101712;
+  --carte: #1a241e;
+  --encre: #edf4ef;
+  --encre-douce: #b7c4ba;
+  --vert: #55b87d;
+  --vert-fonce: #83cca1;
+  --vert-pale: #26392d;
+  --ligne: #39483e;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -145,6 +158,36 @@ body {
   0%   { transform: scale(1); }
   40%  { transform: scale(1.35); }
   100% { transform: scale(1); }
+}
+
+.entete__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bouton-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-theme:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.bouton-theme:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 2px;
 }
 
 /* ---------- Bandeau d'accueil ---------- */
@@ -591,6 +634,20 @@ body {
 
   .hero__motif {
     height: 84px;
+  }
+
+  .entete__titre {
+    display: none;
+  }
+
+  #texte-theme {
+    display: none;
+  }
+
+  .bouton-theme {
+    min-width: 42px;
+    justify-content: center;
+    padding: 7px;
   }
 }
 
