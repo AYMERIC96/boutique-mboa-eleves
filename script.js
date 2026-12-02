@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let ordreTri = "defaut";        // l'ordre d'affichage des produits
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -39,6 +40,8 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const selectTri = document.getElementById("tri-produits");
+const resultatsProduits = document.getElementById("resultats-produits");
 
 // ---------- 4. Les fonctions ----------
 
@@ -70,15 +73,28 @@ function afficherCompteursFiltres() {
   });
 }
 
-// Affiche les cartes produits (en tenant compte du filtre actif)
-function afficherProduits() {
-  let liste = produits;
+// Renvoie les produits à afficher, filtrés puis triés
+function obtenirProduitsAffiches() {
+  const liste = produits.filter(function (produit) {
+    return categorieActive === "toutes" || produit.categorie === categorieActive;
+  });
 
-  if (categorieActive !== "toutes") {
-    liste = produits.filter(function (produit) {
-      return produit.categorie === categorieActive;
+  if (ordreTri === "prix-croissant") {
+    liste.sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (ordreTri === "prix-decroissant") {
+    liste.sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
+
+  return liste;
+}
+
+// Affiche les cartes produits (en tenant compte du filtre et du tri)
+function afficherProduits() {
+  const liste = obtenirProduitsAffiches();
 
   let html = "";
   liste.forEach(function (produit) {
@@ -99,6 +115,7 @@ function afficherProduits() {
   });
 
   grilleProduits.innerHTML = html;
+  resultatsProduits.textContent = liste.length + (liste.length > 1 ? " produits" : " produit");
 }
 
 // Ajoute un produit au panier (ou augmente sa quantité)
@@ -218,6 +235,12 @@ zoneFiltres.addEventListener("click", function (evenement) {
     b.setAttribute("aria-pressed", b === bouton);
   });
 
+  afficherProduits();
+});
+
+// Changement de l'ordre de tri
+selectTri.addEventListener("change", function () {
+  ordreTri = selectTri.value;
   afficherProduits();
 });
 

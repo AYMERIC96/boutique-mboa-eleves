@@ -270,6 +270,47 @@ body {
   color: #ffffff;
 }
 
+/* ---------- Outils du catalogue (tri, résultats) ---------- */
+
+.catalogue__outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.catalogue__resultats {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+.tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tri__select {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.tri__select:hover {
+  border-color: var(--vert);
+}
+
 /* ---------- Grille de produits ---------- */
 
 .grille {
@@ -401,6 +442,7 @@ body {
 
 .bouton:focus-visible,
 .filtre:focus-visible,
+.tri__select:focus-visible,
 .lien:focus-visible,
 .entete__panier:focus-visible,
 .entete__marque:focus-visible {

@@ -54,6 +54,18 @@
         <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
       </div>
 
+      <div class="catalogue__outils">
+        <p class="catalogue__resultats" id="resultats-produits" aria-live="polite"></p>
+        <label class="tri" for="tri-produits">
+          <span class="tri__libelle">Trier par</span>
+          <select class="tri__select" id="tri-produits">
+            <option value="defaut">Pertinence</option>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
+          </select>
+        </label>
+      </div>
+
       <div class="grille" id="grille-produits"></div>
     </section>
 
