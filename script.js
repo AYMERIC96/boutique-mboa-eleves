@@ -30,6 +30,7 @@ const nomsCategories = {
 // Le navigateur garde le panier quand on ferme puis rouvre la page.
 let panier = JSON.parse(localStorage.getItem("boutique-mboa-panier") || "[]");
 let categorieActive = "toutes"; // le filtre choisi
+let codePromoApplique = false;
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -43,6 +44,9 @@ const zoneFiltres = document.getElementById("filtres");
 const champRecherche = document.getElementById("recherche-produits");
 const triPrix = document.getElementById("tri-prix");
 const boutonTheme = document.getElementById("bouton-theme");
+const formulairePromo = document.getElementById("formulaire-promo");
+const champCodePromo = document.getElementById("code-promo");
+const messagePromo = document.getElementById("message-promo");
 
 // ---------- 4. Les fonctions ----------
 
@@ -188,6 +192,12 @@ function compterArticles() {
   return nombre;
 }
 
+// Calcule le total final avec la réduction éventuelle
+function calculerTotalFinal() {
+  const total = calculerTotal();
+  return codePromoApplique ? Math.round(total * 0.9) : total;
+}
+
 // Redessine le panier, le total et le compteur
 function afficherPanier() {
   let html = "";
@@ -216,7 +226,7 @@ function afficherPanier() {
   listePanier.innerHTML = html;
   panierVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
-  totalPanier.textContent = formaterPrix(calculerTotal());
+  totalPanier.textContent = formaterPrix(calculerTotalFinal());
   compteurPanier.textContent = compterArticles();
   localStorage.setItem("boutique-mboa-panier", JSON.stringify(panier));
 }
@@ -312,6 +322,20 @@ triPrix.addEventListener("change", function () {
 // Clic sur le bouton de thème
 boutonTheme.addEventListener("click", function () {
   appliquerTheme(!document.body.classList.contains("theme-sombre"));
+});
+
+// Clic sur le formulaire de code promo
+formulairePromo.addEventListener("submit", function (evenement) {
+  evenement.preventDefault();
+  codePromoApplique = champCodePromo.value.trim().toUpperCase() === "MBOA10";
+
+  if (codePromoApplique) {
+    messagePromo.textContent = "Code appliqué : 10 % de réduction.";
+  } else {
+    messagePromo.textContent = "Code promo invalide.";
+  }
+
+  afficherPanier();
 });
 
 // Applique le thème au démarrage

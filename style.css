@@ -668,4 +668,38 @@ body.theme-sombre {
   background: rgba(255, 255, 255, 0.22);
 }
 
+/* ---------- Promo Code ---------- */
+
+.promo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.promo__champ {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.promo__champ input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.promo__message {
+  min-height: 21px;
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--vert);
+}
+
 /*<<SIDJE VIANI Horlan matricule : 25G01207 >>*/
