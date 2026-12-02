@@ -31,6 +31,8 @@ let panier = [];                // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let ordreTri = "defaut";        // ordre de tri par prix
 let texteRecherche = "";        // texte saisi dans la barre de recherche
+let reductionActive = false;    // vrai si le code MBOA10 est appliqué
+
 
 
 // ---------- 3. Les éléments de la page ----------
@@ -44,6 +46,10 @@ const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const selectTri = document.getElementById("tri-prix");
 const champRecherche = document.getElementById("champ-recherche");
+const champPromo = document.getElementById("champ-promo");
+const boutonPromo = document.getElementById("bouton-promo");
+const messagePromo = document.getElementById("message-promo");
+
 
 
 // ---------- 4. Les fonctions ----------
@@ -152,12 +158,30 @@ function retirerDuPanier(id) {
 }
 
 // Vide tout le panier
+// function viderPanier() {
+//   panier = [];
+//   afficherPanier();
+// }
 function viderPanier() {
   panier = [];
+  reductionActive = false;
+  champPromo.value = "";
+  messagePromo.textContent = "";
   afficherPanier();
 }
 
+
 // Calcule le total à payer
+// function calculerTotal() {
+//   let total = 0;
+
+//   panier.forEach(function (ligne) {
+//     const produit = trouverProduit(ligne.id);
+//     total += produit.prix * ligne.quantite;
+//   });
+
+//   return total;
+// }
 function calculerTotal() {
   let total = 0;
 
@@ -166,8 +190,13 @@ function calculerTotal() {
     total += produit.prix * ligne.quantite;
   });
 
+  if (reductionActive && total > 0) {
+    total = Math.round(total * 0.9);
+  }
+
   return total;
 }
+
 
 // Compte le nombre d'articles dans le panier
 function compterArticles() {
@@ -280,6 +309,24 @@ champRecherche.addEventListener("input", function () {
   texteRecherche = champRecherche.value;
   afficherProduits();
 });
+
+// Application du code promo MBOA10 (-10 %)
+boutonPromo.addEventListener("click", function () {
+  const code = champPromo.value.trim().toUpperCase();
+
+  if (code === "MBOA10") {
+    reductionActive = true;
+    messagePromo.textContent = "Code MBOA10 appliqué : -10 % sur votre panier !";
+    messagePromo.className = "promo__message promo__message--ok";
+  } else {
+    reductionActive = false;
+    messagePromo.textContent = "Code invalide. Essayez MBOA10.";
+    messagePromo.className = "promo__message promo__message--erreur";
+  }
+
+  afficherPanier();
+});
+
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);

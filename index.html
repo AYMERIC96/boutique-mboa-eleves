@@ -83,7 +83,14 @@
       </div>
 
       <ul class="panier__liste" id="liste-panier"></ul>
-
+      <div class="promo">
+        <label for="champ-promo">Code promo :</label>
+        <div class="promo__ligne">
+          <input type="text" id="champ-promo" placeholder="Entrez MBOA10">
+          <button class="bouton" id="bouton-promo" type="button">Appliquer</button>
+        </div>
+        <p class="promo__message" id="message-promo" aria-live="polite"></p>
+      </div>
       <div class="panier__total" aria-live="polite">
         <span>Total</span>
         <strong id="total-panier">0 FCFA</strong>
