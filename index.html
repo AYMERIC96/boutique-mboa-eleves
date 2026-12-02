@@ -52,6 +52,21 @@
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+            </div>
+
+      <div class="catalogue__outils">
+        <label class="catalogue__recherche">
+          <span>Rechercher un produit</span>
+          <input id="recherche-produits" type="search" placeholder="Ex. miel, savon..." autocomplete="off">
+        </label>
+        <label class="catalogue__tri">
+          <span>Trier par prix</span>
+          <select id="tri-prix">
+            <option value="aucun">Ordre du catalogue</option>
+            <option value="croissant">Prix croissant</option>
+            <option value="decroissant">Prix décroissant</option>
+          </select>
+        </label>
       </div>
 
       <div class="grille" id="grille-produits"></div>
@@ -83,6 +98,6 @@
     <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
