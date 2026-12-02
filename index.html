@@ -48,12 +48,21 @@
       <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
 
       <div class="filtres" id="filtres">
+        
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
        <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
 
       <div class="grille" id="grille-produits"></div>
+      <div class="tri" style="margin-bottom: 20px;">
+  <label for="tri-prix">Trier par : </label>
+  <select id="tri-prix" class="filtre">
+    <option value="defaut">Pertinence</option>
+    <option value="croissant">Prix croissant</option>
+    <option value="decroissant">Prix décroissant</option>
+  </select>
+</div>
     </section>
 
     <aside class="panier" id="panier" aria-labelledby="titre-panier">
