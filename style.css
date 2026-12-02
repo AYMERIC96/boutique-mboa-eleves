@@ -603,3 +603,11 @@ body {
     animation: none;
   }
 }
+/* Mode sombre */
+body.sombre {
+  --fond: #121814;
+  --carte: #1d2620;
+  --encre: #e8efe9;
+  --encre-douce: #a9b5ad;
+  --ligne: #2c3a31;
+}

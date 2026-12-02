@@ -258,6 +258,10 @@ document.getElementById("tri").addEventListener("change", function (e) {
   ordreTri = e.target.value;
   afficherProduits();
 });
+// Bascule du mode sombre
+document.getElementById("bouton-sombre").addEventListener("click", function () {
+  document.body.classList.toggle("sombre");
+});
 
 // ---------- 6. Démarrage ----------
 
