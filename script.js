@@ -27,7 +27,7 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = JSON.parse(localStorage.getItem("panier")) || [];  // On récupère le panier sauvegardé, ou un panier vide s'il n'y en a pas
 let categorieActive = "toutes"; // le filtre choisi
 let triActif = "";
 
@@ -47,6 +47,10 @@ document.getElementById("btn-sombre").addEventListener("click", function () {
 });
 
 // ---------- 4. Les fonctions ----------
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  localStorage.setItem("panier", JSON.stringify(panier));
+}
 
 // Transforme 2500 en "2 500 FCFA"
 function formaterPrix(montant) {
@@ -130,6 +134,7 @@ function ajouterAuPanier(id) {
   }
 
   afficherPanier();
+  sauvegarderPanier();
 }
 
 // Retire complètement un produit du panier
@@ -139,12 +144,14 @@ function retirerDuPanier(id) {
   });
 
   afficherPanier();
+  sauvegarderPanier();
 }
 
 // Vide tout le panier
 function viderPanier() {
   panier = [];
   afficherPanier();
+  sauvegarderPanier();
 }
 
 // Calcule le total à payer
