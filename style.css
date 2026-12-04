@@ -70,6 +70,16 @@ body {
     var(--jaune) 66.6%
   );
 }
+/* Mode sombre */
+body.sombre {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+body.sombre .produit,
+body.sombre .panier {
+  background-color: #2c2c2c;
+  color: #f0f0f0;
+}
 
 .entete__contenu {
   max-width: 1120px;

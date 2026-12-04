@@ -27,8 +27,9 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+let panier = JSON.parse(localStorage.getItem("panier")) || [];  // On récupère le panier sauvegardé, ou un panier vide s'il n'y en a pas
 let categorieActive = "toutes"; // le filtre choisi
+let triActif = "";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -40,7 +41,16 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 
+// Bascule entre mode clair et mode sombre
+document.getElementById("btn-sombre").addEventListener("click", function () {
+  document.body.classList.toggle("sombre");
+});
+
 // ---------- 4. Les fonctions ----------
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  localStorage.setItem("panier", JSON.stringify(panier));
+}
 
 // Transforme 2500 en "2 500 FCFA"
 function formaterPrix(montant) {
@@ -79,6 +89,16 @@ function afficherProduits() {
       return produit.categorie === categorieActive;
     });
   }
+  if (triActif === "croissant") {
+    liste = [...liste].sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "decroissant") {
+    liste = [...liste].sort(function (a, b) {
+      return b.prix - a.prix;
+    });
+  }
+
 
   let html = "";
   liste.forEach(function (produit) {
@@ -114,20 +134,24 @@ function ajouterAuPanier(id) {
   }
 
   afficherPanier();
+  sauvegarderPanier();
 }
 
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id;
   });
 
   afficherPanier();
+  sauvegarderPanier();
 }
 
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
+  sauvegarderPanier();
 }
 
 // Calcule le total à payer
@@ -136,7 +160,7 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total = total + produit.prix * ligne.quantite;
   });
 
   return total;
@@ -147,7 +171,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre = nombre + ligne.quantite;
   });
 
   return nombre;
@@ -227,7 +251,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
@@ -244,6 +268,12 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Choix du tri par prix
+document.getElementById("tri").addEventListener("change", function () {
+  triActif = this.value;
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
