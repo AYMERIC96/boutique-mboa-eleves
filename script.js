@@ -41,6 +41,11 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 
+// Bascule entre mode clair et mode sombre
+document.getElementById("btn-sombre").addEventListener("click", function () {
+  document.body.classList.toggle("sombre");
+});
+
 // ---------- 4. Les fonctions ----------
 
 // Transforme 2500 en "2 500 FCFA"
