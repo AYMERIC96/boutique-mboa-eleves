@@ -29,7 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
-
+let triActif = "defaut";
 // ---------- 3. Les éléments de la page ----------
 
 const grilleProduits = document.getElementById("grille-produits");
@@ -39,6 +39,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const selectTri = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -58,13 +59,13 @@ function trouverProduit(id) {
 function afficherCompteursFiltres() {
   zoneFiltres.querySelectorAll(".filtre").forEach(function (bouton) {
     const categorie = bouton.dataset.categorie;
-    let nombre = produits.length;
+   let nombre = produits.length;
 
-    if (categorie !== "toutes") {
-      nombre = produits.filter(function (produit) {
-        return produit.categorie === categorie;
-      }).length;
-    }
+if (categorie !== "toutes") {
+  nombre = produits.filter(function (produit) {
+    return produit.categorie === categorie;
+  }).length;
+}
 
     bouton.querySelector(".filtre__nombre").textContent = nombre;
   });
@@ -75,6 +76,16 @@ function afficherProduits() {
   let liste = produits;
 
   if (categorieActive !== "toutes") {
+    // Tri par prix
+  if (triActif === "croissant") {
+    liste = [...liste].sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "decroissant") {
+    liste = [...liste].sort(function (a, b) {
+      return b.prix - a.prix;
+    });
+  }
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
     });
@@ -119,7 +130,7 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+   return l.id !== id;
   });
 
   afficherPanier();
@@ -128,15 +139,15 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
-
 // Calcule le total à payer
 function calculerTotal() {
   let total = 0;
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total = total + produit.prix * ligne.quantite;
   });
 
   return total;
@@ -147,7 +158,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre = nombre + ligne.quantite;
   });
 
   return nombre;
@@ -227,7 +238,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+ ajouterAuPanier(Number(bouton.dataset.id));
   animerCompteur();
   confirmerAjout(bouton);
 });
@@ -244,6 +255,11 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+// Changement du tri
+selectTri.addEventListener("change", function () {
+  triActif = selectTri.value;
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
