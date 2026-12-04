@@ -27,7 +27,8 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+// Le navigateur garde le panier quand on ferme puis rouvre la page.
+let panier = JSON.parse(localStorage.getItem("boutique-mboa-panier") || "[]");
 let categorieActive = "toutes"; // le filtre choisi
 
 // ---------- 3. Les éléments de la page ----------
@@ -39,6 +40,8 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const champRecherche = document.getElementById("recherche-produits");
+const triPrix = document.getElementById("tri-prix");
 
 // ---------- 4. Les fonctions ----------
 
@@ -72,12 +75,22 @@ function afficherCompteursFiltres() {
 
 // Affiche les cartes produits (en tenant compte du filtre actif)
 function afficherProduits() {
-  let liste = produits;
+  const recherche = champRecherche.value.toLowerCase();
+  const liste = produits.filter(function (produit) {
+    const bonneCategorie = categorieActive === "toutes" || produit.categorie === categorieActive;
+    const bonNom = produit.nom.toLowerCase().includes(recherche);
+    return bonneCategorie && bonNom;
+  });
 
-  if (categorieActive !== "toutes") {
-    liste = produits.filter(function (produit) {
-      return produit.categorie === categorieActive;
-    });
+  if (triPrix.value === "croissant") {
+    liste.sort(function (a, b) { return a.prix - b.prix; });
+  } else if (triPrix.value === "decroissant") {
+    liste.sort(function (a, b) { return b.prix - a.prix; });
+  }
+
+  if (liste.length === 0) {
+    grilleProduits.innerHTML = '<p class="catalogue__vide">Aucun produit ne correspond à votre recherche.</p>';
+    return;
   }
 
   let html = "";
@@ -103,6 +116,7 @@ function afficherProduits() {
 
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
+  id = Number(id);
   const ligne = panier.find(function (l) {
     return l.id === id;
   });
@@ -118,9 +132,28 @@ function ajouterAuPanier(id) {
 
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
-  panier = panier.filter(function (l) {
-    return l.id === id;
+  panier = panier.filter(function (ligne) {
+    return ligne.id !== id;
   });
+
+  afficherPanier();
+}
+
+// Modifie la quantité d'une ligne, en retirant l'article si elle atteint zéro.
+function modifierQuantite(id, variation) {
+  const ligne = panier.find(function (element) {
+    return element.id === id;
+  });
+
+  if (!ligne) {
+    return;
+  }
+
+  ligne.quantite += variation;
+  if (ligne.quantite <= 0) {
+    retirerDuPanier(id);
+    return;
+  }
 
   afficherPanier();
 }
@@ -128,6 +161,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
@@ -136,7 +170,7 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total += produit.prix * ligne.quantite;
   });
 
   return total;
@@ -147,7 +181,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre += ligne.quantite;
   });
 
   return nombre;
@@ -165,6 +199,11 @@ function afficherPanier() {
         <div class="ligne__infos">
           <p class="ligne__nom">${produit.nom}</p>
           <p class="ligne__detail">${ligne.quantite} × ${formaterPrix(produit.prix)}</p>
+          <div class="ligne__quantite" aria-label="Modifier la quantité de ${produit.nom}">
+            <button class="quantite__bouton" type="button" data-action="diminuer" data-id="${produit.id}" aria-label="Diminuer la quantité de ${produit.nom}">−</button>
+            <span>${ligne.quantite}</span>
+            <button class="quantite__bouton" type="button" data-action="augmenter" data-id="${produit.id}" aria-label="Augmenter la quantité de ${produit.nom}">+</button>
+          </div>
         </div>
         <div class="ligne__droite">
           <span class="ligne__total">${formaterPrix(produit.prix * ligne.quantite)}</span>
@@ -178,6 +217,7 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+  localStorage.setItem("boutique-mboa-panier", JSON.stringify(panier));
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
@@ -235,18 +275,34 @@ grilleProduits.addEventListener("click", function (evenement) {
 // Clic sur « Retirer »
 listePanier.addEventListener("click", function (evenement) {
   const bouton = evenement.target.closest("[data-retirer]");
-  if (!bouton) {
+  if (bouton) {
+    retirerDuPanier(Number(bouton.dataset.retirer));
     return;
   }
 
-  retirerDuPanier(Number(bouton.dataset.retirer));
+  const boutonQuantite = evenement.target.closest("[data-action]");
+  if (boutonQuantite) {
+    const variation = boutonQuantite.dataset.action === "augmenter" ? 1 : -1;
+    modifierQuantite(Number(boutonQuantite.dataset.id), variation);
+  }
 });
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Recherche instantanée dans le nom et la catégorie des produits
+champRecherche.addEventListener("input", function () {
+  afficherProduits();
+});
+
+// Change instantanément l'ordre des produits selon le prix
+triPrix.addEventListener("change", function () {
+  afficherProduits();
+});
 
 // ---------- 6. Démarrage ----------
 
 afficherCompteursFiltres();
 afficherProduits();
 afficherPanier();
+//<<SIDJE VIANI Horlan matricule : 25G01207 >>
