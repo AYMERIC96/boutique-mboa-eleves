@@ -12,20 +12,20 @@
 :root {
   color-scheme: light;
 
-  --fond: #f2f5f1;
+  --fond: #f5f5f5;
   --carte: #ffffff;
-  --encre: #14211a;
-  --encre-douce: #526057;
-  --vert: #0a6b3b;
-  --vert-fonce: #07502c;
-  --vert-pale: #e3f0e8;
-  --jaune: #fcd116;
-  --rouge: #c8102e;
-  --ligne: #d9e2db;
+  --encre: #222222;
+  --encre-douce: #666666;
+  --vert: #287a45;
+  --vert-fonce: #206239;
+  --vert-pale: #eaf3ec;
+  --jaune: #f4cf4f;
+  --rouge: #b33a3a;
+  --ligne: #dddddd;
 
-  --rayon: 14px;
-  --police-titre: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --police: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rayon: 8px;
+  --police-titre: Arial, sans-serif;
+  --police: Arial, sans-serif;
 }
 
 * {
@@ -60,15 +60,7 @@ body {
 
 /* Bandeau vert, rouge, jaune tout en haut de la page */
 .entete::before {
-  content: "";
-  display: block;
-  height: 6px;
-  background: linear-gradient(
-    90deg,
-    var(--vert-fonce) 33.3%,
-    var(--rouge) 33.3% 66.6%,
-    var(--jaune) 66.6%
-  );
+  display: none;
 }
 
 .entete__contenu {
@@ -157,11 +149,7 @@ body {
 .hero__contenu {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 16px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
-  align-items: center;
-  gap: 32px;
+  padding: 28px 16px;
 }
 
 .hero__titre {
@@ -184,14 +172,7 @@ body {
 
 /* Motif de pagne : des cercles concentriques décalés, dessinés en CSS */
 .hero__motif {
-  height: 170px;
-  border-radius: 16px;
-  background-color: var(--vert-fonce);
-  background-image:
-    radial-gradient(circle, var(--rouge) 0 6px, var(--jaune) 7px 13px, var(--vert-pale) 14px 18px, transparent 19px),
-    radial-gradient(circle, var(--rouge) 0 6px, var(--jaune) 7px 13px, var(--vert-pale) 14px 18px, transparent 19px);
-  background-size: 64px 64px;
-  background-position: 0 0, 32px 32px;
+  display: none;
 }
 
 /* ---------- Page ---------- */
@@ -226,6 +207,43 @@ body {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
+}
+
+.recherche {
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+  margin: 0 0 18px;
+}
+
+.recherche__libelle {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.recherche__champ {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.recherche__champ:focus-visible {
+  outline: 3px solid var(--vert-pale);
+  border-color: var(--vert);
+}
+
+.catalogue__vide {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--ligne);
+  border-radius: var(--rayon);
+  color: var(--encre-douce);
+  text-align: center;
 }
 
 .filtre {
@@ -285,13 +303,6 @@ body {
   border: 1px solid var(--ligne);
   border-radius: var(--rayon);
   background: var(--carte);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-}
-
-.carte:hover {
-  transform: translateY(-2px);
-  border-color: #c2d1c6;
-  box-shadow: 0 8px 20px rgba(20, 33, 26, 0.08);
 }
 
 .carte__visuel {
@@ -433,10 +444,8 @@ body {
 /* ---------- Panier ---------- */
 
 .panier {
-  position: sticky;
-  top: 84px;
-  max-height: calc(100vh - 100px);
-  overflow-y: auto;
+  position: static;
+  max-height: none;
   padding: 20px;
   border: 1px solid var(--ligne);
   border-radius: var(--rayon);
@@ -501,6 +510,39 @@ body {
   font-size: 0.85rem;
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
+}
+
+.ligne__quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.quantite__bouton {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  border-radius: 7px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantite__bouton:hover {
+  border-color: var(--vert);
+  color: var(--vert-fonce);
+}
+
+.quantite__bouton:focus-visible {
+  outline: 3px solid var(--vert-pale);
+  outline-offset: 2px;
 }
 
 .ligne__droite {
@@ -603,3 +645,61 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Thème sombre ---------- */
+
+body.theme-sombre {
+  --fond: #171717;
+  --carte: #242424;
+  --encre: #f5f5f5;
+  --encre-douce: #bbbbbb;
+  --vert-pale: #26392d;
+  --ligne: #454545;
+  color-scheme: dark;
+}
+
+.bouton--theme {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bouton--theme:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Promo Code ---------- */
+
+.promo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.promo__champ {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.promo__champ input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.promo__message {
+  min-height: 21px;
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--vert);
+}
+
+/*<<SIDJE VIANI Horlan matricule : 25G01207 >>*/

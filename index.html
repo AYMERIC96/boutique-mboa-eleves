@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="entete">
@@ -29,6 +29,7 @@
         Panier
         <span class="entete__compteur" id="compteur-panier">0</span>
       </a>
+      <button class="bouton bouton--theme" id="bouton-theme" type="button" aria-pressed="false">🌙 Sombre</button>
     </div>
   </header>
 
@@ -51,8 +52,22 @@
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
       </div>
+
+      <label class="recherche" for="recherche-produits">
+        <span class="recherche__libelle">Rechercher un produit</span>
+        <input class="recherche__champ" id="recherche-produits" type="search" placeholder="Ex. miel, artisanat…" autocomplete="off">
+      </label>
+
+      <label class="recherche" for="tri-prix">
+        <span class="recherche__libelle">Trier les produits</span>
+        <select class="recherche__champ" id="tri-prix">
+          <option value="original">Ordre du catalogue</option>
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix décroissant</option>
+        </select>
+      </label>
 
       <div class="grille" id="grille-produits"></div>
     </section>
@@ -75,6 +90,15 @@
         <strong id="total-panier">0 FCFA</strong>
       </div>
 
+      <form class="promo" id="formulaire-promo">
+        <label class="promo__champ">
+          <span>Code promo</span>
+          <input id="code-promo" type="text" placeholder="Ex. MBOA10" autocomplete="off">
+        </label>
+        <button class="bouton" type="submit">Appliquer</button>
+      </form>
+      <p class="promo__message" id="message-promo" aria-live="polite"></p>
+
       <button class="bouton bouton--contour" id="bouton-vider" type="button">Vider le panier</button>
     </aside>
   </main>
@@ -83,6 +107,7 @@
     <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
+<!-- SIDJE VIANI Horlan  matricule : 25G01207 -->
