@@ -128,6 +128,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier(); // redessine le panier pour que l'écran suive les données
 }
 
 // Calcule le total à payer
