@@ -148,7 +148,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre = nombre + ligne.quantite; // on compte les articles, pas les lignes
   });
 
   return nombre;
