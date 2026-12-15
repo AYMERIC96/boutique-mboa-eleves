@@ -19,6 +19,11 @@ const produits = [
   { id: 12, nom: "Savon noir",              categorie: "beaute",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
 ];
 
+// Codes promo acceptés : code -> pourcentage de réduction
+const codesPromo = {
+  MBOA10: 10
+};
+
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
@@ -57,6 +62,7 @@ function sauvegarderPanier() {
 let panier = chargerPanier();  // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let triActif = "defaut";        // le tri choisi
+let codePromoActif = null;      // le code promo appliqué (ou null)
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -68,6 +74,12 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const choixTri = document.getElementById("tri-produits");
+const formulairePromo = document.getElementById("formulaire-promo");
+const champPromo = document.getElementById("champ-promo");
+const messagePromo = document.getElementById("message-promo");
+const ligneRemise = document.getElementById("ligne-remise");
+const libelleRemise = document.getElementById("libelle-remise");
+const montantRemise = document.getElementById("montant-remise");
 
 // ---------- 4. Les fonctions ----------
 
@@ -183,6 +195,36 @@ function calculerTotal() {
   return total;
 }
 
+// Calcule la remise du code promo (arrondie au franc près)
+function calculerRemise(sousTotal) {
+  if (!codePromoActif) {
+    return 0;
+  }
+  return Math.round(sousTotal * codesPromo[codePromoActif] / 100);
+}
+
+// Vérifie le code saisi et l'applique s'il existe
+function appliquerCodePromo(saisie) {
+  const code = saisie.trim().toUpperCase();
+
+  messagePromo.classList.remove("promo__message--succes", "promo__message--erreur");
+
+  if (code === "") {
+    messagePromo.textContent = "Saisissez un code promo.";
+    messagePromo.classList.add("promo__message--erreur");
+  } else if (codesPromo[code]) {
+    codePromoActif = code;
+    messagePromo.textContent = "Code " + code + " appliqué : -" + codesPromo[code] + " %.";
+    messagePromo.classList.add("promo__message--succes");
+  } else {
+    codePromoActif = null;
+    messagePromo.textContent = "Ce code promo n'existe pas.";
+    messagePromo.classList.add("promo__message--erreur");
+  }
+
+  afficherPanier();
+}
+
 // Compte le nombre d'articles dans le panier
 function compterArticles() {
   let nombre = 0;
@@ -217,7 +259,15 @@ function afficherPanier() {
   listePanier.innerHTML = html;
   panierVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
-  totalPanier.textContent = formaterPrix(calculerTotal());
+  // Total avec la remise éventuelle du code promo
+  const sousTotal = calculerTotal();
+  const remise = calculerRemise(sousTotal);
+  ligneRemise.hidden = remise === 0;
+  if (codePromoActif) {
+    libelleRemise.textContent = "Remise " + codePromoActif + " (-" + codesPromo[codePromoActif] + " %)";
+  }
+  montantRemise.textContent = "-" + formaterPrix(remise);
+  totalPanier.textContent = formaterPrix(sousTotal - remise);
   compteurPanier.textContent = compterArticles();
   sauvegarderPanier(); // chaque changement du panier est sauvegardé
 }
@@ -288,6 +338,12 @@ listePanier.addEventListener("click", function (evenement) {
   }
 
   retirerDuPanier(Number(bouton.dataset.retirer));
+});
+
+// Envoi du formulaire de code promo
+formulairePromo.addEventListener("submit", function (evenement) {
+  evenement.preventDefault(); // empêche le rechargement de la page
+  appliquerCodePromo(champPromo.value);
 });
 
 // Clic sur « Vider le panier »

@@ -79,6 +79,20 @@
 
       <ul class="panier__liste" id="liste-panier"></ul>
 
+      <form class="promo" id="formulaire-promo" novalidate>
+        <label class="promo__label" for="champ-promo">Code promo</label>
+        <div class="promo__ligne">
+          <input class="promo__champ" id="champ-promo" type="text" placeholder="Ex. : MBOA10" autocomplete="off">
+          <button class="bouton bouton--contour promo__bouton" type="submit">Appliquer</button>
+        </div>
+        <p class="promo__message" id="message-promo" aria-live="polite"></p>
+      </form>
+
+      <div class="panier__remise" id="ligne-remise" hidden>
+        <span id="libelle-remise">Remise</span>
+        <span id="montant-remise">0 FCFA</span>
+      </div>
+
       <div class="panier__total" aria-live="polite">
         <span>Total</span>
         <strong id="total-panier">0 FCFA</strong>
