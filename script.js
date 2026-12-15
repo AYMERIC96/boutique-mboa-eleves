@@ -27,7 +27,34 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+const CLE_PANIER = "boutique-mboa-panier"; // nom de la sauvegarde dans le navigateur
+
+// Relit le panier sauvegardé dans le navigateur (ou renvoie un panier vide)
+function chargerPanier() {
+  try {
+    const sauvegarde = JSON.parse(localStorage.getItem(CLE_PANIER));
+    if (!Array.isArray(sauvegarde)) {
+      return [];
+    }
+    // On ne garde que les lignes valides, au cas où le catalogue aurait changé
+    return sauvegarde.filter(function (ligne) {
+      return trouverProduit(ligne.id) && ligne.quantite > 0;
+    });
+  } catch (erreur) {
+    return []; // sauvegarde illisible ou localStorage indisponible
+  }
+}
+
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  try {
+    localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+  } catch (erreur) {
+    // localStorage indisponible (navigation privée) : le panier marche quand même
+  }
+}
+
+let panier = chargerPanier();  // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
 let triActif = "defaut";        // le tri choisi
 
@@ -192,6 +219,7 @@ function afficherPanier() {
   boutonVider.disabled = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
+  sauvegarderPanier(); // chaque changement du panier est sauvegardé
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
