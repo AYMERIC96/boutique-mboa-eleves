@@ -270,6 +270,37 @@ body {
   color: #ffffff;
 }
 
+/* ---------- Tri par prix ---------- */
+
+.tri {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -8px 0 20px;
+}
+
+.tri__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.tri__choix {
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--carte);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.tri__choix:focus-visible {
+  outline: 2px solid var(--vert);
+  outline-offset: 2px;
+}
+
 /* ---------- Grille de produits ---------- */
 
 .grille {
@@ -543,6 +574,74 @@ body {
   font-family: var(--police-titre);
   font-size: 1.4rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Code promo ---------- */
+
+.promo {
+  margin-top: 16px;
+}
+
+.promo__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+
+.promo__ligne {
+  display: flex;
+  gap: 8px;
+}
+
+.promo__champ {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--carte);
+  color: var(--encre);
+  text-transform: uppercase;
+}
+
+.promo__champ:focus-visible {
+  outline: 2px solid var(--vert);
+  outline-offset: 1px;
+}
+
+.promo__bouton {
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+}
+
+.promo__message {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+}
+
+.promo__message--succes {
+  color: var(--vert);
+}
+
+.promo__message--erreur {
+  color: var(--rouge);
+}
+
+.panier__remise {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--vert);
   font-variant-numeric: tabular-nums;
 }
 

@@ -19,6 +19,11 @@ const produits = [
   { id: 12, nom: "Savon noir",              categorie: "beaute",       prix: 1000,  icone: "🧼", couleur: "#dce4ea" }
 ];
 
+// Codes promo acceptés : code -> pourcentage de réduction
+const codesPromo = {
+  MBOA10: 10
+};
+
 const nomsCategories = {
   alimentation: "Alimentation",
   artisanat: "Artisanat",
@@ -27,8 +32,37 @@ const nomsCategories = {
 
 // ---------- 2. L'état de la boutique ----------
 
-let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
+const CLE_PANIER = "boutique-mboa-panier"; // nom de la sauvegarde dans le navigateur
+
+// Relit le panier sauvegardé dans le navigateur (ou renvoie un panier vide)
+function chargerPanier() {
+  try {
+    const sauvegarde = JSON.parse(localStorage.getItem(CLE_PANIER));
+    if (!Array.isArray(sauvegarde)) {
+      return [];
+    }
+    // On ne garde que les lignes valides, au cas où le catalogue aurait changé
+    return sauvegarde.filter(function (ligne) {
+      return trouverProduit(ligne.id) && ligne.quantite > 0;
+    });
+  } catch (erreur) {
+    return []; // sauvegarde illisible ou localStorage indisponible
+  }
+}
+
+// Enregistre le panier dans le navigateur
+function sauvegarderPanier() {
+  try {
+    localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+  } catch (erreur) {
+    // localStorage indisponible (navigation privée) : le panier marche quand même
+  }
+}
+
+let panier = chargerPanier();  // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let triActif = "defaut";        // le tri choisi
+let codePromoActif = null;      // le code promo appliqué (ou null)
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -39,6 +73,13 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const choixTri = document.getElementById("tri-produits");
+const formulairePromo = document.getElementById("formulaire-promo");
+const champPromo = document.getElementById("champ-promo");
+const messagePromo = document.getElementById("message-promo");
+const ligneRemise = document.getElementById("ligne-remise");
+const libelleRemise = document.getElementById("libelle-remise");
+const montantRemise = document.getElementById("montant-remise");
 
 // ---------- 4. Les fonctions ----------
 
@@ -77,6 +118,17 @@ function afficherProduits() {
   if (categorieActive !== "toutes") {
     liste = produits.filter(function (produit) {
       return produit.categorie === categorieActive;
+    });
+  }
+
+  // Tri par prix : on travaille sur une copie pour ne pas changer l'ordre d'origine
+  if (triActif === "prix-croissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return a.prix - b.prix;
+    });
+  } else if (triActif === "prix-decroissant") {
+    liste = liste.slice().sort(function (a, b) {
+      return b.prix - a.prix;
     });
   }
 
@@ -119,7 +171,7 @@ function ajouterAuPanier(id) {
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
   panier = panier.filter(function (l) {
-    return l.id === id;
+    return l.id !== id; // on garde tous les produits sauf celui à retirer
   });
 
   afficherPanier();
@@ -128,6 +180,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier(); // redessine le panier pour que l'écran suive les données
 }
 
 // Calcule le total à payer
@@ -136,10 +189,40 @@ function calculerTotal() {
 
   panier.forEach(function (ligne) {
     const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+    total = total + produit.prix * ligne.quantite; // on additionne chaque ligne
   });
 
   return total;
+}
+
+// Calcule la remise du code promo (arrondie au franc près)
+function calculerRemise(sousTotal) {
+  if (!codePromoActif) {
+    return 0;
+  }
+  return Math.round(sousTotal * codesPromo[codePromoActif] / 100);
+}
+
+// Vérifie le code saisi et l'applique s'il existe
+function appliquerCodePromo(saisie) {
+  const code = saisie.trim().toUpperCase();
+
+  messagePromo.classList.remove("promo__message--succes", "promo__message--erreur");
+
+  if (code === "") {
+    messagePromo.textContent = "Saisissez un code promo.";
+    messagePromo.classList.add("promo__message--erreur");
+  } else if (codesPromo[code]) {
+    codePromoActif = code;
+    messagePromo.textContent = "Code " + code + " appliqué : -" + codesPromo[code] + " %.";
+    messagePromo.classList.add("promo__message--succes");
+  } else {
+    codePromoActif = null;
+    messagePromo.textContent = "Ce code promo n'existe pas.";
+    messagePromo.classList.add("promo__message--erreur");
+  }
+
+  afficherPanier();
 }
 
 // Compte le nombre d'articles dans le panier
@@ -147,7 +230,7 @@ function compterArticles() {
   let nombre = 0;
 
   panier.forEach(function (ligne) {
-    nombre = nombre + 1;
+    nombre = nombre + ligne.quantite; // on compte les articles, pas les lignes
   });
 
   return nombre;
@@ -176,8 +259,17 @@ function afficherPanier() {
   listePanier.innerHTML = html;
   panierVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
-  totalPanier.textContent = formaterPrix(calculerTotal());
+  // Total avec la remise éventuelle du code promo
+  const sousTotal = calculerTotal();
+  const remise = calculerRemise(sousTotal);
+  ligneRemise.hidden = remise === 0;
+  if (codePromoActif) {
+    libelleRemise.textContent = "Remise " + codePromoActif + " (-" + codesPromo[codePromoActif] + " %)";
+  }
+  montantRemise.textContent = "-" + formaterPrix(remise);
+  totalPanier.textContent = formaterPrix(sousTotal - remise);
   compteurPanier.textContent = compterArticles();
+  sauvegarderPanier(); // chaque changement du panier est sauvegardé
 }
 
 // Petit saut du compteur du panier, pour montrer que l'ajout a marché
@@ -220,6 +312,12 @@ zoneFiltres.addEventListener("click", function (evenement) {
   afficherProduits();
 });
 
+// Changement du tri par prix
+choixTri.addEventListener("change", function () {
+  triActif = choixTri.value;
+  afficherProduits();
+});
+
 // Clic sur « Ajouter »
 grilleProduits.addEventListener("click", function (evenement) {
   const bouton = evenement.target.closest("[data-id]");
@@ -227,7 +325,7 @@ grilleProduits.addEventListener("click", function (evenement) {
     return;
   }
 
-  ajouterAuPanier(bouton.dataset.id);
+  ajouterAuPanier(Number(bouton.dataset.id)); // data-id est un texte : on le convertit en nombre
   animerCompteur();
   confirmerAjout(bouton);
 });
@@ -240,6 +338,12 @@ listePanier.addEventListener("click", function (evenement) {
   }
 
   retirerDuPanier(Number(bouton.dataset.retirer));
+});
+
+// Envoi du formulaire de code promo
+formulairePromo.addEventListener("submit", function (evenement) {
+  evenement.preventDefault(); // empêche le rechargement de la page
+  appliquerCodePromo(champPromo.value);
 });
 
 // Clic sur « Vider le panier »

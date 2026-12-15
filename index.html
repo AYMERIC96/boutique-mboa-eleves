@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="entete">
@@ -51,7 +51,16 @@
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="artisanat" aria-pressed="false">Artisanat <span class="filtre__nombre"></span></button>
-        <button class="filtre" type="button" data-categorie="beauté" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+        <button class="filtre" type="button" data-categorie="beaute" aria-pressed="false">Beauté <span class="filtre__nombre"></span></button>
+      </div>
+
+      <div class="tri">
+        <label class="tri__label" for="tri-produits">Trier par</label>
+        <select class="tri__choix" id="tri-produits">
+          <option value="defaut">Ordre par défaut</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+        </select>
       </div>
 
       <div class="grille" id="grille-produits"></div>
@@ -70,6 +79,20 @@
 
       <ul class="panier__liste" id="liste-panier"></ul>
 
+      <form class="promo" id="formulaire-promo" novalidate>
+        <label class="promo__label" for="champ-promo">Code promo</label>
+        <div class="promo__ligne">
+          <input class="promo__champ" id="champ-promo" type="text" placeholder="Ex. : MBOA10" autocomplete="off">
+          <button class="bouton bouton--contour promo__bouton" type="submit">Appliquer</button>
+        </div>
+        <p class="promo__message" id="message-promo" aria-live="polite"></p>
+      </form>
+
+      <div class="panier__remise" id="ligne-remise" hidden>
+        <span id="libelle-remise">Remise</span>
+        <span id="montant-remise">0 FCFA</span>
+      </div>
+
       <div class="panier__total" aria-live="polite">
         <span>Total</span>
         <strong id="total-panier">0 FCFA</strong>
@@ -83,6 +106,6 @@
     <p>Boutique Mboa. Tous les prix sont en francs CFA (FCFA).</p>
   </footer>
 
-  <script src="scripts.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
